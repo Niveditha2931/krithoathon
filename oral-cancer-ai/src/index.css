@@ -97,6 +97,54 @@
     box-shadow: 0 0 15px rgba(0,212,255,0.1);
   }
 
+  /* Clinical Trust Design Components */
+  .glass-data-card {
+    @apply relative overflow-hidden rounded-2xl backdrop-blur-xl border border-white/15 p-6 transition-all duration-300;
+    background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.05) 100%);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15), inset 0 1px 2px rgba(255,255,255,0.2);
+  }
+  .glass-data-card:hover {
+    @apply border-clinical-primary/30;
+    box-shadow: 0 20px 40px rgba(8, 145, 178, 0.15), inset 0 1px 2px rgba(255,255,255,0.2);
+    transform: translateY(-4px);
+  }
+
+  /* Medical-grade color indicators */
+  .risk-critical {
+    @apply bg-clinical-alert/20 border border-clinical-alert/30 text-clinical-alert;
+  }
+  .risk-high {
+    @apply bg-red-500/20 border border-red-500/30 text-red-400;
+  }
+  .risk-medium {
+    @apply bg-clinical-warning/20 border border-clinical-warning/30 text-clinical-warning;
+  }
+  .risk-low {
+    @apply bg-clinical-success/20 border border-clinical-success/30 text-clinical-success;
+  }
+  .risk-stable {
+    @apply bg-emerald-500/20 border border-emerald-500/30 text-emerald-300;
+  }
+
+  /* Medical data visualization */
+  .medical-chart {
+    @apply rounded-xl backdrop-blur-md bg-white/[0.08] border border-white/[0.15] p-4;
+  }
+
+  /* Modality indicators */
+  .modality-primary {
+    color: #0891B2;
+    border-color: rgba(8, 145, 178, 0.3);
+  }
+  .modality-secondary {
+    color: #7C3AED;
+    border-color: rgba(124, 58, 237, 0.3);
+  }
+  .modality-tertiary {
+    color: #F59E0B;
+    border-color: rgba(245, 158, 11, 0.3);
+  }
+
   .skeleton {
     @apply rounded-lg bg-white/5;
     background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);

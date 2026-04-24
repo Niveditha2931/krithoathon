@@ -11,6 +11,9 @@ import {
 import Sidebar from '../components/Sidebar';
 import Topbar from '../components/Topbar';
 import PageWrapper from '../components/PageWrapper';
+import DualSourcePreview from '../components/DualSourcePreview';
+import ModalityWeightMap from '../components/ModalityWeightMap';
+import ClinicianFeedback from '../components/ClinicianFeedback';
 
 const RISK_PCT = 82;
 
@@ -477,6 +480,42 @@ export default function ResultsPage() {
                   className="glass-card p-6"
                 >
                   <SHAPChart />
+                </motion.div>
+
+                {/* Dual-Source Preview - NEW */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 }}
+                  className="glass-card p-6"
+                >
+                  <DualSourcePreview 
+                    intraOralImage="https://images.unsplash.com/photo-1631217314833-a129a7fc584b?w=400&h=320&fit=crop"
+                    histopathologyImage="https://images.unsplash.com/photo-1576091160550-112173f7f869?w=400&h=320&fit=crop"
+                    onImageClick={(img, type) => console.log('Image clicked:', type)}
+                  />
+                </motion.div>
+
+                {/* Modality Weight Map - NEW */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.5 }}
+                  className="glass-card p-6"
+                >
+                  <ModalityWeightMap riskscore={82} />
+                </motion.div>
+
+                {/* Clinician Feedback - NEW */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.6 }}
+                  className="glass-card p-6"
+                >
+                  <ClinicianFeedback 
+                    onSubmit={(feedback) => console.log('Feedback submitted:', feedback)}
+                  />
                 </motion.div>
               </div>
 

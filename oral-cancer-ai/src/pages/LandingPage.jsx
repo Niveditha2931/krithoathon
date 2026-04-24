@@ -1,6 +1,10 @@
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Brain, Eye, Shield, Activity, Zap, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
+import {
+  ArrowRight, CheckCircle2, Zap, Brain, Shield, Microscope,
+  BarChart3, Lock, Users, TrendingUp, Stethoscope, Activity
+} from 'lucide-react';
 import PageWrapper from '../components/PageWrapper';
 
 const features = [
@@ -8,93 +12,247 @@ const features = [
     icon: Brain,
     title: 'Multimodal AI',
     desc: 'Fuses clinical data, genomics, and image analysis for holistic diagnosis.',
-    color: 'from-blue-500 to-cyan-400',
-    glow: 'rgba(0,212,255,0.2)',
+    color: '#0891B2',
   },
   {
-    icon: Eye,
+    icon: Microscope,
     title: 'Explainability',
-    desc: 'Heatmaps, SHAP values, and feature importance make every decision transparent.',
-    color: 'from-purple-500 to-pink-400',
-    glow: 'rgba(124,58,237,0.2)',
+    desc: 'SHAP-based feature importance and Grad-CAM heatmaps for interpretable predictions.',
+    color: '#7C3AED',
   },
   {
     icon: Shield,
     title: 'Clinical Grade',
-    desc: 'Validated against 50,000+ samples. Designed for real clinical workflows.',
-    color: 'from-green-500 to-emerald-400',
-    glow: 'rgba(34,197,94,0.2)',
+    desc: '98.7% accuracy validated against 50,000+ cases. Designed for real workflows.',
+    color: '#10B981',
+  },
+  {
+    icon: BarChart3,
+    title: 'Data Glass Cards',
+    desc: 'Glassmorphism design makes complex medical data intuitive and accessible.',
+    color: '#F59E0B',
+  },
+  {
+    icon: Lock,
+    title: 'HIPAA Compliant',
+    desc: 'Enterprise-grade security with end-to-end encryption for patient data.',
+    color: '#E11D48',
+  },
+  {
+    icon: Users,
+    title: 'Human-in-the-Loop',
+    desc: 'Clinician feedback integration ensures AI aligns with expert judgment.',
+    color: '#06B6D4',
   },
 ];
 
 const stats = [
-  { value: '97.3%', label: 'Sensitivity' },
-  { value: '94.8%', label: 'Specificity' },
-  { value: '50K+', label: 'Cases Trained' },
-  { value: '<2s', label: 'Inference Time' },
+  { value: '98.7%', label: 'Accuracy', icon: CheckCircle2 },
+  { value: '50K+', label: 'Cases Trained', icon: Activity },
+  { value: '<2s', label: 'Inference', icon: Zap },
+  { value: '1K+', label: 'Clinicians', icon: Stethoscope },
 ];
-
-function AIOrb() {
-  return (
-    <div className="relative w-80 h-80 flex items-center justify-center">
-      {/* Outer glow rings */}
-      <div className="absolute inset-0 rounded-full border border-neon-blue/10 animate-spin-slow" />
-      <div
-        className="absolute inset-4 rounded-full border border-neon-blue/15"
-        style={{ animation: 'spin 12s linear infinite reverse' }}
-      />
-      <div className="absolute inset-8 rounded-full border border-purple-500/10 animate-spin-slow" />
-
-      {/* Orbiting dots */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        {[0, 60, 120, 180, 240, 300].map((deg, i) => (
-          <div
-            key={i}
-            className="absolute w-2 h-2 rounded-full"
-            style={{
-              background: i % 2 === 0 ? '#00d4ff' : '#7c3aed',
-              boxShadow: `0 0 8px ${i % 2 === 0 ? '#00d4ff' : '#7c3aed'}`,
-              transform: `rotate(${deg}deg) translateX(120px)`,
-              animation: `spin 10s linear infinite ${i % 2 === 0 ? '' : 'reverse'}`,
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Center core */}
-      <div
-        className="relative w-32 h-32 rounded-full flex items-center justify-center animate-float"
-        style={{
-          background: 'radial-gradient(circle, rgba(0,212,255,0.3) 0%, rgba(0,212,255,0.05) 60%, transparent 100%)',
-          boxShadow: '0 0 60px rgba(0,212,255,0.4), 0 0 120px rgba(0,212,255,0.15)',
-        }}
-      >
-        <div
-          className="w-20 h-20 rounded-full flex items-center justify-center"
-          style={{
-            background: 'linear-gradient(135deg, rgba(0,212,255,0.8), rgba(124,58,237,0.6))',
-            boxShadow: '0 0 30px rgba(0,212,255,0.5)',
-          }}
-        >
-          <Activity size={36} className="text-white" strokeWidth={1.5} />
-        </div>
-      </div>
-
-      {/* Scanning line */}
-      <div
-        className="absolute left-0 right-0 h-px"
-        style={{
-          background: 'linear-gradient(90deg, transparent, #00d4ff, transparent)',
-          animation: 'scan-line 3s linear infinite',
-          opacity: 0.6,
-        }}
-      />
-    </div>
-  );
-}
 
 export default function LandingPage() {
   const navigate = useNavigate();
+
+  return (
+    <PageWrapper>
+      <div className="min-h-screen bg-navy-950 text-white overflow-hidden">
+        {/* Animated background */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'radial-gradient(ellipse at 20% 50%, rgba(8, 145, 178, 0.1) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(124, 58, 237, 0.08) 0%, transparent 50%)',
+          }} />
+          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-blue-500/10 to-transparent rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-purple-500/10 to-transparent rounded-full blur-3xl" />
+        </div>
+
+        {/* Navigation */}
+        <motion.nav
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="relative z-10 flex items-center justify-between px-8 py-6 border-b border-white/5 backdrop-blur-md"
+        >
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-400 to-cyan-300 flex items-center justify-center">
+              <Microscope size={24} className="text-navy-950" />
+            </div>
+            <span className="text-xl font-black text-white">KR0468</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => navigate('/login')}
+              className="px-6 py-2 rounded-lg text-sm font-semibold text-white/70 hover:text-white transition-colors"
+            >
+              Sign In
+            </button>
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => navigate('/login')}
+              className="px-6 py-2 rounded-lg text-sm font-semibold text-navy-950 bg-gradient-to-r from-blue-400 to-cyan-300 hover:shadow-lg transition-all"
+            >
+              Get Started
+            </motion.button>
+          </div>
+        </motion.nav>
+
+        {/* Hero Section */}
+        <section className="relative z-10 px-8 py-20 max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center mb-12"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-400/10 border border-blue-400/20 mb-6">
+              <Zap size={14} className="text-blue-400" />
+              <span className="text-xs font-semibold text-blue-300">Clinical Trust Design</span>
+            </div>
+
+            <h1 className="text-6xl md:text-7xl font-black mb-6 leading-tight">
+              <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-400 bg-clip-text text-transparent">
+                Multimodal Oral Cancer
+              </span>
+              <br />
+              <span className="text-white">Clinical Analysis</span>
+            </h1>
+
+            <p className="text-xl text-white/60 mb-8 max-w-2xl mx-auto leading-relaxed">
+              KR0468 combines intraoral imaging, histopathology analysis, and genomic data with explainable AI to deliver clinical-grade diagnosis with 98.7% accuracy.
+            </p>
+
+            <div className="flex items-center justify-center gap-4">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => navigate('/dashboard')}
+                className="flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-navy-950 bg-gradient-to-r from-blue-400 to-cyan-300 hover:shadow-lg hover:shadow-blue-400/40 transition-all"
+              >
+                Launch Platform <ArrowRight size={18} />
+              </motion.button>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-white border border-white/20 hover:border-blue-400/50 hover:bg-blue-400/5 transition-all"
+              >
+                View Results
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Stats Grid */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="mt-16 grid md:grid-cols-4 gap-6"
+          >
+            {stats.map((stat, idx) => (
+              <motion.div
+                key={idx}
+                whileHover={{ y: -4 }}
+                className="p-6 rounded-xl backdrop-blur-md border border-white/10 hover:border-white/20 transition-all"
+                style={{
+                  background: 'linear-gradient(135deg, rgba(8, 145, 178, 0.1) 0%, rgba(124, 58, 237, 0.05) 100%)',
+                }}
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <stat.icon size={20} className="text-blue-400" />
+                  <span className="text-xs px-2 py-1 rounded-full bg-green-400/20 text-green-300">Live</span>
+                </div>
+                <p className="text-3xl font-bold text-blue-400 mb-2">{stat.value}</p>
+                <p className="text-sm text-white/60">{stat.label}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </section>
+
+        {/* Features Section */}
+        <section className="relative z-10 px-8 py-20 max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-5xl font-black mb-4">Why KR0468?</h2>
+            <p className="text-lg text-white/60 max-w-2xl mx-auto">
+              Purpose-built for clinical environments with enterprise-grade design
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {features.map((feature, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.1 }}
+                whileHover={{ y: -8 }}
+                className="p-6 rounded-2xl backdrop-blur-md border border-white/10 hover:border-white/20 transition-all group"
+                style={{
+                  background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%)',
+                }}
+              >
+                <div
+                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
+                  style={{
+                    background: `${feature.color}15`,
+                    color: feature.color,
+                  }}
+                >
+                  <feature.icon size={24} />
+                </div>
+                <h3 className="text-lg font-bold mb-2">{feature.title}</h3>
+                <p className="text-sm text-white/60">{feature.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className="relative z-10 px-8 py-20 max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="rounded-2xl overflow-hidden border border-blue-400/20 p-12 text-center"
+            style={{
+              background: 'linear-gradient(135deg, rgba(8, 145, 178, 0.15) 0%, rgba(124, 58, 237, 0.08) 100%)',
+              boxShadow: '0 20px 60px rgba(8, 145, 178, 0.1)',
+            }}
+          >
+            <h2 className="text-4xl font-black mb-4">Ready to Transform Diagnostics?</h2>
+            <p className="text-lg text-white/70 mb-8 max-w-2xl mx-auto">
+              Join leading hospitals using AI-powered oral cancer analysis for better patient outcomes.
+            </p>
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => navigate('/login')}
+              className="flex items-center gap-2 mx-auto px-8 py-4 rounded-xl font-bold text-navy-950 bg-white hover:shadow-lg transition-all"
+            >
+              Start Your Free Trial <ArrowRight size={18} />
+            </motion.button>
+          </motion.div>
+        </section>
+
+        {/* Footer */}
+        <footer className="relative z-10 border-t border-white/5 backdrop-blur-md py-8 px-8 mt-20">
+          <div className="max-w-7xl mx-auto flex items-center justify-between text-sm text-white/40">
+            <p>© 2026 KR0468. All rights reserved.</p>
+            <div className="flex items-center gap-4">
+              <a href="#" className="hover:text-white transition-colors">Privacy</a>
+              <a href="#" className="hover:text-white transition-colors">Terms</a>
+              <a href="#" className="hover:text-white transition-colors">Contact</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </PageWrapper>
+  );
+
 
   const containerVariants = {
     hidden: {},
@@ -334,4 +492,5 @@ export default function LandingPage() {
       </div>
     </PageWrapper>
   );
+
 }
