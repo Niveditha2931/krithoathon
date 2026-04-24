@@ -22,7 +22,7 @@ export default function Sidebar() {
       initial={{ x: -80, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       transition={{ duration: 0.4, ease: 'easeOut' }}
-      className="fixed left-0 top-0 h-screen w-64 z-40 flex flex-col"
+      className="fixed left-0 top-0 h-screen w-64 z-40 hidden lg:flex flex-col"
       style={{
         background: 'linear-gradient(180deg, rgba(10,15,30,0.98) 0%, rgba(13,20,40,0.98) 100%)',
         borderRight: '1px solid rgba(255,255,255,0.06)',

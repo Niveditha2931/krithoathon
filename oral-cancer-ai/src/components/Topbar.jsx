@@ -2,14 +2,20 @@ import { motion } from 'framer-motion';
 import { Search, Bell, ChevronDown } from 'lucide-react';
 
 export default function Topbar({ title }) {
+  const today = new Date().toLocaleDateString('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  });
+
   return (
     <motion.header
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.4, delay: 0.1 }}
-      className="fixed top-0 right-0 z-30 flex items-center justify-between px-8 py-4"
+      className="fixed top-0 left-0 lg:left-64 right-0 z-30 flex items-center justify-between px-4 sm:px-6 lg:px-8 py-4"
       style={{
-        left: '256px',
         background: 'rgba(10,15,30,0.8)',
         backdropFilter: 'blur(20px)',
         borderBottom: '1px solid rgba(255,255,255,0.05)',
@@ -17,12 +23,12 @@ export default function Topbar({ title }) {
     >
       <div>
         <h1 className="text-lg font-bold text-white">{title}</h1>
-        <p className="text-xs text-white/40">Thursday, April 24, 2026</p>
+        <p className="text-xs text-white/40">{today}</p>
       </div>
 
       <div className="flex items-center gap-4">
         {/* Search */}
-        <div className="relative">
+        <div className="relative hidden md:block">
           <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30" />
           <input
             placeholder="Search patients…"

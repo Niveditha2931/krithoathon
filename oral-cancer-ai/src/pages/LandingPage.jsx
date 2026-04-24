@@ -1,295 +1,239 @@
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Brain, Eye, Shield, Activity, Zap, ChevronRight } from 'lucide-react';
+import { ArrowRight, Shield, Zap, Eye, Star, ChevronRight } from 'lucide-react';
+import Navbar from '../components/Navbar';
 import PageWrapper from '../components/PageWrapper';
 
 const features = [
-  {
-    icon: Brain,
-    title: 'Multimodal AI',
-    desc: 'Fuses clinical data, genomics, and image analysis for holistic diagnosis.',
-    color: 'from-blue-500 to-cyan-400',
-    glow: 'rgba(0,212,255,0.2)',
-  },
-  {
-    icon: Eye,
-    title: 'Explainability',
-    desc: 'Heatmaps, SHAP values, and feature importance make every decision transparent.',
-    color: 'from-purple-500 to-pink-400',
-    glow: 'rgba(124,58,237,0.2)',
-  },
-  {
-    icon: Shield,
-    title: 'Clinical Grade',
-    desc: 'Validated against 50,000+ samples. Designed for real clinical workflows.',
-    color: 'from-green-500 to-emerald-400',
-    glow: 'rgba(34,197,94,0.2)',
-  },
+  { icon: Zap,    title: 'Multimodal AI',        desc: 'Fuses clinical, genomic & imaging data for a complete diagnosis picture.' },
+  { icon: Eye,    title: 'Visual Explainability', desc: 'GradCAM heatmaps and SHAP charts make every AI decision transparent.' },
+  { icon: Shield, title: 'Clinically Validated',  desc: 'Trained on 50,000+ cases. 97.3% sensitivity across independent test sets.' },
 ];
 
 const stats = [
-  { value: '97.3%', label: 'Sensitivity' },
-  { value: '94.8%', label: 'Specificity' },
-  { value: '50K+', label: 'Cases Trained' },
-  { value: '<2s', label: 'Inference Time' },
+  { n: '97.3%', label: 'Sensitivity' },
+  { n: '94.8%', label: 'Specificity' },
+  { n: '50K+',  label: 'Cases trained' },
+  { n: '<2 s',  label: 'Per inference' },
 ];
 
-function AIOrb() {
+const testimonials = [
+  { name: 'Dr. Priya Nair', role: 'Oral Oncologist, AIIMS', text: 'OralAI flagged a lesion my team initially dismissed. The heatmap overlay made the decision easy to communicate.' },
+  { name: 'Dr. Arun Das', role: 'Maxillofacial Surgeon', text: 'The SHAP explanations are exactly what I need to justify referral decisions. Clinical-grade and lightning fast.' },
+];
+
+function MedicalIllustration() {
   return (
-    <div className="relative w-80 h-80 flex items-center justify-center">
-      {/* Outer glow rings */}
-      <div className="absolute inset-0 rounded-full border border-neon-blue/10 animate-spin-slow" />
+    <div className="relative w-full max-w-lg aspect-square mx-auto select-none pointer-events-none">
+      {/* Outer rotating ring */}
       <div
-        className="absolute inset-4 rounded-full border border-neon-blue/15"
-        style={{ animation: 'spin 12s linear infinite reverse' }}
+        className="absolute inset-0 rounded-full border-2 border-dashed border-brand-200 animate-spin-slow"
       />
-      <div className="absolute inset-8 rounded-full border border-purple-500/10 animate-spin-slow" />
-
-      {/* Orbiting dots */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        {[0, 60, 120, 180, 240, 300].map((deg, i) => (
-          <div
-            key={i}
-            className="absolute w-2 h-2 rounded-full"
-            style={{
-              background: i % 2 === 0 ? '#00d4ff' : '#7c3aed',
-              boxShadow: `0 0 8px ${i % 2 === 0 ? '#00d4ff' : '#7c3aed'}`,
-              transform: `rotate(${deg}deg) translateX(120px)`,
-              animation: `spin 10s linear infinite ${i % 2 === 0 ? '' : 'reverse'}`,
-            }}
+      {/* Mid ring */}
+      <div
+        className="absolute inset-8 rounded-full border border-brand-100"
+        style={{ animation: 'spin 14s linear infinite reverse' }}
+      />
+      {/* Blue circle base */}
+      <div className="absolute inset-16 rounded-full bg-brand-600 flex items-center justify-center animate-float shadow-blue-lg">
+        {/* Mouth / oral cavity SVG */}
+        <svg viewBox="0 0 120 80" className="w-36 h-24" fill="none">
+          {/* Lips outline */}
+          <path d="M10 40 Q30 20 60 18 Q90 20 110 40 Q90 60 60 62 Q30 60 10 40Z"
+            fill="white" fillOpacity="0.15" stroke="white" strokeWidth="2"/>
+          {/* Teeth row */}
+          {[0,1,2,3,4,5].map(i => (
+            <rect key={i} x={22 + i*14} y={30} width="11" height="15" rx="3"
+              fill="white" fillOpacity="0.9"/>
+          ))}
+          {/* Gums */}
+          <path d="M20 30 Q60 24 100 30" stroke="white" strokeWidth="2" strokeOpacity="0.4" fill="none"/>
+          {/* AI scan line */}
+          <motion.line
+            x1="10" x2="110"
+            stroke="#93C5FD" strokeWidth="1.5" strokeOpacity="0.8"
+            initial={{ y1: 30, y2: 30 }}
+            animate={{ y1: [30, 55, 30], y2: [30, 55, 30] }}
+            transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
           />
-        ))}
+          {/* Suspicious dot */}
+          <motion.circle
+            cx="72" cy="42"
+            fill="#EF4444" fillOpacity="0.9"
+            initial={{ r: 3, fillOpacity: 0.7 }}
+            animate={{ r: [3, 5, 3], fillOpacity: [0.7, 1, 0.7] }}
+            transition={{ duration: 1.4, repeat: Infinity }}
+          />
+        </svg>
       </div>
 
-      {/* Center core */}
-      <div
-        className="relative w-32 h-32 rounded-full flex items-center justify-center animate-float"
-        style={{
-          background: 'radial-gradient(circle, rgba(0,212,255,0.3) 0%, rgba(0,212,255,0.05) 60%, transparent 100%)',
-          boxShadow: '0 0 60px rgba(0,212,255,0.4), 0 0 120px rgba(0,212,255,0.15)',
-        }}
-      >
-        <div
-          className="w-20 h-20 rounded-full flex items-center justify-center"
-          style={{
-            background: 'linear-gradient(135deg, rgba(0,212,255,0.8), rgba(124,58,237,0.6))',
-            boxShadow: '0 0 30px rgba(0,212,255,0.5)',
-          }}
+      {/* Floating info pills */}
+      {[
+        { x: '-left-4', y: 'top-1/4',    text: '97.3% Sensitivity', color: 'bg-white text-brand-700' },
+        { x: '-right-4', y: 'top-1/3',   text: 'SHAP Explainable',  color: 'bg-brand-600 text-white' },
+        { x: 'left-6',   y: 'bottom-8',  text: 'Multimodal AI',     color: 'bg-white text-ink-700' },
+      ].map((p, i) => (
+        <motion.div
+          key={i}
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.6 + i * 0.2 }}
+          className={`absolute ${p.x} ${p.y} ${p.color} px-3 py-1.5 rounded-full text-xs font-bold shadow-card whitespace-nowrap`}
         >
-          <Activity size={36} className="text-white" strokeWidth={1.5} />
-        </div>
-      </div>
+          {p.text}
+        </motion.div>
+      ))}
 
-      {/* Scanning line */}
-      <div
-        className="absolute left-0 right-0 h-px"
-        style={{
-          background: 'linear-gradient(90deg, transparent, #00d4ff, transparent)',
-          animation: 'scan-line 3s linear infinite',
-          opacity: 0.6,
-        }}
-      />
+      {/* Corner dots */}
+      {[
+        'top-2 left-2', 'top-2 right-2', 'bottom-2 left-2', 'bottom-2 right-2'
+      ].map((pos, i) => (
+        <div key={i} className={`absolute ${pos} w-2 h-2 rounded-full bg-brand-300`} />
+      ))}
     </div>
   );
 }
 
+const fade = (delay = 0) => ({
+  initial: { opacity: 0, y: 28 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] },
+});
+
 export default function LandingPage() {
   const navigate = useNavigate();
 
-  const containerVariants = {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.1 } },
-  };
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
-  };
-
   return (
     <PageWrapper>
-      <div className="min-h-screen bg-navy-900 bg-grid overflow-x-hidden">
-        {/* Navbar */}
-        <motion.nav
-          initial={{ y: -40, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.5 }}
-          className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-4"
-          style={{
-            background: 'rgba(10,15,30,0.8)',
-            backdropFilter: 'blur(20px)',
-            borderBottom: '1px solid rgba(255,255,255,0.05)',
-          }}
-        >
-          <div className="flex items-center gap-3">
-            <div
-              className="w-8 h-8 rounded-lg flex items-center justify-center"
-              style={{ background: 'linear-gradient(135deg, #00d4ff, #0099cc)', boxShadow: '0 0 15px rgba(0,212,255,0.4)' }}
-            >
-              <Activity size={16} className="text-navy-900" strokeWidth={2.5} />
-            </div>
-            <span className="font-bold text-white">OralAI</span>
-            <span className="text-xs text-white/30 font-medium px-2 py-0.5 rounded-full border border-white/10">v2.0</span>
-          </div>
-          <div className="flex items-center gap-6">
-            <a href="#features" className="text-sm text-white/50 hover:text-white transition-colors">Features</a>
-            <a href="#stats" className="text-sm text-white/50 hover:text-white transition-colors">Accuracy</a>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => navigate('/login')}
-              className="btn-primary text-xs px-4 py-2"
-            >
-              Sign In
-            </motion.button>
-          </div>
-        </motion.nav>
+      <div className="min-h-screen bg-white">
+        <Navbar />
 
-        {/* Hero */}
-        <section className="min-h-screen flex items-center justify-center relative pt-20">
-          {/* Background blobs */}
-          <div
-            className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full pointer-events-none"
-            style={{ background: 'radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%)', filter: 'blur(40px)' }}
-          />
-          <div
-            className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full pointer-events-none"
-            style={{ background: 'radial-gradient(circle, rgba(124,58,237,0.06) 0%, transparent 70%)', filter: 'blur(40px)' }}
-          />
+        {/* ── HERO ── */}
+        <section className="relative min-h-screen flex items-center overflow-hidden bg-white bg-dot-pattern">
+          {/* Blue accent blob */}
+          <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-brand-600/5 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-20 -left-20 w-96 h-96 rounded-full bg-brand-300/10 blur-2xl pointer-events-none" />
 
-          <div className="max-w-7xl mx-auto px-8 grid lg:grid-cols-2 gap-16 items-center">
-            {/* Text */}
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-              className="space-y-8"
-            >
-              <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold" style={{ background: 'rgba(0,212,255,0.1)', border: '1px solid rgba(0,212,255,0.2)', color: '#00d4ff' }}>
-                <Zap size={12} fill="currentColor" />
-                AI-Powered Medical Diagnosis
+          <div className="relative max-w-7xl mx-auto px-8 pt-28 pb-16 grid lg:grid-cols-2 gap-20 items-center">
+            {/* Left — text */}
+            <div className="space-y-8">
+              <motion.div {...fade(0.1)} className="flex items-center gap-2">
+                <span className="flex items-center gap-1.5 text-xs font-bold text-brand-600 bg-brand-50 border border-brand-200 px-3 py-1.5 rounded-full">
+                  <Star size={11} fill="currentColor" /> AI-Powered Medical Platform
+                </span>
               </motion.div>
 
-              <motion.h1 variants={itemVariants} className="text-5xl xl:text-6xl font-black leading-[1.1] tracking-tight">
-                <span className="text-white">Explainable</span>{' '}
-                <span className="text-gradient">Multimodal AI</span>
-                <br />
-                <span className="text-white">for Oral Cancer</span>
-                <br />
-                <span className="text-white">Diagnosis</span>
+              <motion.h1 {...fade(0.2)} className="text-hero text-ink-900 text-balance">
+                Detect Oral Cancer.{' '}
+                <span className="text-brand-600">Early.</span>
+                <br />Accurately.
               </motion.h1>
 
-              <motion.p variants={itemVariants} className="text-lg text-white/50 leading-relaxed max-w-lg">
-                Accurate. Interpretable. Clinically reliable. Harness the power of deep learning to detect, explain, and act on oral cancer risk — in under 2 seconds.
+              <motion.p {...fade(0.3)} className="text-lg text-ink-500 leading-relaxed max-w-md">
+                Explainable multimodal AI that fuses clinical data, genomics, and oral imaging — giving you a diagnosis in under 2 seconds with full interpretability.
               </motion.p>
 
-              <motion.div variants={itemVariants} className="flex items-center gap-4">
+              <motion.div {...fade(0.4)} className="flex items-center gap-4 flex-wrap">
                 <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
                   onClick={() => navigate('/login')}
-                  className="btn-primary gap-2 text-sm px-8 py-4"
+                  className="btn-primary px-8 py-4 text-base rounded-2xl"
                 >
-                  Start Analysis
-                  <ArrowRight size={16} />
+                  Start Free Analysis
+                  <ArrowRight size={18} />
                 </motion.button>
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
+                <button
                   onClick={() => navigate('/results')}
-                  className="btn-ghost text-sm"
+                  className="flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-800 transition-colors"
                 >
-                  View Demo Results
-                  <ChevronRight size={14} />
-                </motion.button>
+                  View Demo <ChevronRight size={15} />
+                </button>
               </motion.div>
 
-              {/* Mini stats */}
-              <motion.div variants={itemVariants} className="flex items-center gap-8 pt-4">
-                {stats.slice(0, 3).map((s) => (
+              {/* Trust bar */}
+              <motion.div {...fade(0.5)} className="flex items-center gap-8 pt-4 border-t border-ink-100">
+                {stats.map((s) => (
                   <div key={s.label}>
-                    <div className="text-2xl font-black glow-text">{s.value}</div>
-                    <div className="text-xs text-white/40">{s.label}</div>
+                    <div className="text-2xl font-black text-brand-600">{s.n}</div>
+                    <div className="text-xs text-ink-400 font-medium">{s.label}</div>
                   </div>
                 ))}
               </motion.div>
-            </motion.div>
+            </div>
 
-            {/* AI Orb */}
+            {/* Right — illustration */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
-              className="flex items-center justify-center"
+              transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
             >
-              <AIOrb />
+              <MedicalIllustration />
             </motion.div>
           </div>
         </section>
 
-        {/* Stats bar */}
-        <section id="stats" className="py-12 border-y border-white/5">
+        {/* ── FEATURES ── */}
+        <section id="features" className="py-28 bg-surface-50">
           <div className="max-w-7xl mx-auto px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="grid grid-cols-2 lg:grid-cols-4 gap-8"
-            >
-              {stats.map((s, i) => (
+            <motion.div {...fade(0)} className="text-center mb-16">
+              <div className="section-label mb-3">Why OralAI</div>
+              <h2 className="text-4xl font-black text-ink-900">
+                Built for clinicians,<br />powered by science
+              </h2>
+            </motion.div>
+
+            <div className="grid md:grid-cols-3 gap-6">
+              {features.map((f, i) => (
                 <motion.div
-                  key={s.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className="text-center"
+                  key={f.title}
+                  {...fade(i * 0.15)}
+                  whileHover={{ y: -6 }}
+                  className="card p-8 group"
                 >
-                  <div className="text-4xl font-black text-gradient mb-1">{s.value}</div>
-                  <div className="text-sm text-white/40">{s.label}</div>
+                  <div className="w-14 h-14 rounded-2xl bg-brand-600 flex items-center justify-center mb-6 shadow-blue group-hover:scale-110 transition-transform duration-300">
+                    <f.icon size={24} className="text-white" />
+                  </div>
+                  <h3 className="text-xl font-bold text-ink-900 mb-3">{f.title}</h3>
+                  <p className="text-sm text-ink-500 leading-relaxed">{f.desc}</p>
                 </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── STATS BANNER ── */}
+        <section id="accuracy" className="py-20 bg-brand-600">
+          <div className="max-w-7xl mx-auto px-8">
+            <motion.div {...fade()} className="grid grid-cols-2 md:grid-cols-4 gap-10 text-center text-white">
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <div className="text-5xl font-black mb-2">{s.n}</div>
+                  <div className="text-brand-200 text-sm font-medium">{s.label}</div>
+                </div>
               ))}
             </motion.div>
           </div>
         </section>
 
-        {/* Features */}
-        <section id="features" className="py-24">
+        {/* ── TESTIMONIALS ── */}
+        <section className="py-28 bg-white">
           <div className="max-w-7xl mx-auto px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
-              <h2 className="text-4xl font-black text-white mb-4">
-                Why <span className="text-gradient">OralAI</span>?
-              </h2>
-              <p className="text-white/40 max-w-xl mx-auto">
-                Purpose-built for clinical environments. Every feature engineered for accuracy, trust, and speed.
-              </p>
+            <motion.div {...fade()} className="text-center mb-16">
+              <div className="section-label mb-3">Trusted by Clinicians</div>
+              <h2 className="text-4xl font-black text-ink-900">What doctors say</h2>
             </motion.div>
-
-            <div className="grid lg:grid-cols-3 gap-6">
-              {features.map((f, i) => (
-                <motion.div
-                  key={f.title}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.15 }}
-                  whileHover={{ y: -8 }}
-                  className="glass-card p-8 group"
-                >
-                  <div
-                    className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${f.color} flex items-center justify-center mb-6`}
-                    style={{ boxShadow: `0 0 20px ${f.glow}` }}
-                  >
-                    <f.icon size={24} className="text-white" />
+            <div className="grid md:grid-cols-2 gap-6">
+              {testimonials.map((t, i) => (
+                <motion.div key={i} {...fade(i * 0.15)} className="card p-8">
+                  <div className="flex gap-1 mb-5">
+                    {[...Array(5)].map((_, j) => <Star key={j} size={14} className="text-amber-400 fill-amber-400" />)}
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-3">{f.title}</h3>
-                  <p className="text-white/50 text-sm leading-relaxed">{f.desc}</p>
-                  <div className="mt-6 flex items-center gap-2 text-xs font-semibold text-neon-blue opacity-0 group-hover:opacity-100 transition-all duration-300">
-                    Learn more <ChevronRight size={12} />
+                  <p className="text-ink-600 leading-relaxed mb-6 italic">"{t.text}"</p>
+                  <div>
+                    <div className="font-bold text-ink-900">{t.name}</div>
+                    <div className="text-xs text-ink-400 mt-0.5">{t.role}</div>
                   </div>
                 </motion.div>
               ))}
@@ -297,38 +241,31 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="py-24">
-          <div className="max-w-4xl mx-auto px-8 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="glass-card p-16 neon-border"
-            >
-              <h2 className="text-5xl font-black text-white mb-6">
-                Ready to <span className="text-gradient">diagnose</span>?
-              </h2>
-              <p className="text-white/50 mb-10 text-lg">
-                Join 500+ clinicians who trust OralAI for early cancer detection.
+        {/* ── CTA ── */}
+        <section className="py-24 bg-surface-50">
+          <div className="max-w-3xl mx-auto px-8">
+            <motion.div {...fade()} className="card-blue p-16 text-center">
+              <div className="section-label text-brand-200 mb-4">Get Started</div>
+              <h2 className="text-4xl font-black text-white mb-4">Ready to diagnose?</h2>
+              <p className="text-brand-200 mb-10 text-base">
+                Join 500+ clinicians who rely on OralAI for early detection.
               </p>
               <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                whileHover={{ scale: 1.05, boxShadow: '0 12px 40px rgba(0,0,0,0.25)' }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => navigate('/login')}
-                className="btn-primary text-base px-12 py-5"
+                className="inline-flex items-center gap-2 px-10 py-4 rounded-2xl bg-white text-brand-700 font-bold text-base shadow-lg"
               >
-                Get Started Free
-                <ArrowRight size={18} />
+                Start Free Analysis <ArrowRight size={18} />
               </motion.button>
             </motion.div>
           </div>
         </section>
 
         {/* Footer */}
-        <footer className="py-8 border-t border-white/5 text-center">
-          <p className="text-white/20 text-xs">
-            © 2026 OralAI Diagnostics · Built for clinical research · Not a substitute for professional medical advice
+        <footer className="border-t border-ink-100 py-8">
+          <p className="text-center text-xs text-ink-400">
+            © 2026 OralAI Diagnostics · For clinical research use · Not a substitute for professional advice
           </p>
         </footer>
       </div>

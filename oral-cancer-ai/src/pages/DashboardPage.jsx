@@ -114,11 +114,11 @@ export default function DashboardPage() {
 
   return (
     <PageWrapper>
-      <div className="flex min-h-screen">
+      <div className="flex min-h-screen bg-gradient-to-br from-navy-900 via-navy-800 to-navy-900">
         <Sidebar />
-        <div className="flex-1 ml-64">
+        <div className="flex-1 lg:ml-64">
           <Topbar title="Dashboard" />
-          <main className="pt-24 px-8 pb-12">
+          <main className="pt-24 px-4 sm:px-6 lg:px-8 pb-12">
             {/* Welcome */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}

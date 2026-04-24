@@ -1,156 +1,147 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import { Activity, BrainCircuit, ShieldCheck, Dna, Microscope } from 'lucide-react';
 import PageWrapper from '../components/PageWrapper';
 
 const STAGES = [
-  'Preprocessing clinical data…',
-  'Analyzing genomic markers…',
-  'Running image segmentation…',
-  'Generating SHAP explanations…',
-  'Synthesizing multimodal features…',
-  'Finalizing diagnosis…',
+  { label: 'Preprocessing clinical data',   icon: '📋' },
+  { label: 'Analyzing genomic markers',      icon: '🧬' },
+  { label: 'Running image segmentation',     icon: '🖼️' },
+  { label: 'Generating SHAP explanations',   icon: '📊' },
+  { label: 'Synthesizing multimodal output', icon: '🔀' },
+  { label: 'Finalizing diagnosis report',    icon: '✅' },
 ];
 
 export default function ProcessingPage() {
-  const navigate = useNavigate();
-  const [progress, setProgress] = useState(0);
+  const navigate  = useNavigate();
+  const [pct, setPct]           = useState(0);
   const [stageIdx, setStageIdx] = useState(0);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setProgress((p) => {
-        const next = p + 1.5;
+    const iv = setInterval(() => {
+      setPct(p => {
+        const next = p + 1.4;
         if (next >= 100) {
-          clearInterval(interval);
-          setTimeout(() => navigate('/results'), 600);
+          clearInterval(iv);
+          setTimeout(() => navigate('/results'), 500);
           return 100;
         }
         setStageIdx(Math.min(Math.floor((next / 100) * STAGES.length), STAGES.length - 1));
         return next;
       });
     }, 50);
-    return () => clearInterval(interval);
+    return () => clearInterval(iv);
   }, [navigate]);
 
   return (
     <PageWrapper>
-      <div
-        className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden"
-        style={{
-          background: 'radial-gradient(ellipse at center, rgba(0,212,255,0.06) 0%, transparent 60%), #04070f',
-        }}
-      >
-        {/* Background grid */}
-        <div className="absolute inset-0 bg-grid opacity-30" />
-
-        {/* Animated rings */}
-        <div className="absolute flex items-center justify-center inset-0 pointer-events-none">
-          {[200, 280, 360, 440].map((size, i) => (
-            <motion.div
-              key={size}
-              className="absolute rounded-full border border-neon-blue/10"
-              style={{ width: size, height: size }}
-              animate={{ scale: [1, 1.05, 1], opacity: [0.3, 0.1, 0.3] }}
-              transition={{ duration: 3 + i, repeat: Infinity, ease: 'easeInOut', delay: i * 0.5 }}
-            />
-          ))}
-        </div>
-
-        {/* Center animation */}
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-          className="absolute w-48 h-48 rounded-full"
+      <div className="min-h-screen bg-gradient-to-br from-[#0B1F3A] via-[#0F172A] to-[#081426] relative overflow-hidden px-4 sm:px-8 py-10">
+        <div className="absolute inset-0 pointer-events-none opacity-40" style={{ background: 'radial-gradient(circle at 25% 20%, rgba(37,99,235,0.35), transparent 35%), radial-gradient(circle at 80% 75%, rgba(34,211,238,0.15), transparent 40%)' }} />
+        <div
+          className="absolute inset-0 pointer-events-none opacity-15"
           style={{
-            background: 'conic-gradient(from 0deg, transparent, rgba(0,212,255,0.3), transparent)',
+            backgroundImage:
+              'linear-gradient(rgba(255,255,255,0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.10) 1px, transparent 1px)',
+            backgroundSize: '38px 38px',
           }}
         />
 
-        <div className="relative z-10 flex flex-col items-center gap-10 max-w-md text-center px-8">
-          {/* Core orb */}
-          <motion.div
-            animate={{
-              boxShadow: [
-                '0 0 40px rgba(0,212,255,0.4)',
-                '0 0 80px rgba(0,212,255,0.8)',
-                '0 0 40px rgba(0,212,255,0.4)',
-              ],
-            }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-            className="w-28 h-28 rounded-full flex items-center justify-center"
-            style={{
-              background: 'radial-gradient(circle, rgba(0,212,255,0.3) 0%, rgba(0,100,200,0.1) 60%, transparent 100%)',
-              border: '2px solid rgba(0,212,255,0.4)',
-            }}
-          >
-            <svg className="animate-spin w-16 h-16" viewBox="0 0 64 64" fill="none">
-              <circle cx="32" cy="32" r="28" stroke="rgba(0,212,255,0.2)" strokeWidth="2" />
-              <path d="M32 4 A28 28 0 0 1 60 32" stroke="#00d4ff" strokeWidth="3" strokeLinecap="round" />
-            </svg>
-          </motion.div>
+        <div className="relative z-10 max-w-6xl mx-auto h-full rounded-[28px] border border-white/10 bg-white/[0.04] backdrop-blur-xl p-6 sm:p-8 lg:p-10 shadow-[0_20px_70px_rgba(4,10,23,0.55)]">
+          <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/35 bg-cyan-500/15 px-3 py-1 text-[11px] font-semibold text-cyan-100">
+                <BrainCircuit size={12} /> AI Inference Runtime
+              </div>
 
-          <div>
-            <h1 className="text-3xl font-black text-white mb-3">
-              Analyzing <span className="text-gradient">multimodal data</span>…
-            </h1>
-            <motion.p
-              key={stageIdx}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              className="text-sm text-neon-blue"
-            >
-              {STAGES[stageIdx]}
-            </motion.p>
-          </div>
+              <h1 className="mt-5 text-3xl sm:text-4xl font-black text-white leading-tight">
+                Analyzing multimodal patient data...
+              </h1>
+              <p className="mt-3 text-sm text-white/65 max-w-xl">
+                Clinical factors, genomic markers and oral imaging are being fused to generate explainable risk scoring.
+              </p>
 
-          {/* Progress bar */}
-          <div className="w-full">
-            <div className="flex justify-between text-xs text-white/30 mb-2">
-              <span>Processing</span>
-              <span className="font-bold text-neon-blue">{Math.round(progress)}%</span>
-            </div>
-            <div className="h-2 rounded-full bg-white/5 overflow-hidden">
-              <motion.div
-                className="h-full rounded-full"
-                style={{
-                  width: `${progress}%`,
-                  background: 'linear-gradient(90deg, #00d4ff, #7c3aed)',
-                  boxShadow: '0 0 10px rgba(0,212,255,0.6)',
-                  transition: 'width 0.1s linear',
-                }}
-              />
-            </div>
-          </div>
+              <div className="mt-6 grid grid-cols-3 gap-3 max-w-md">
+                {[
+                  { icon: Dna, label: 'Genomics' },
+                  { icon: Microscope, label: 'Imaging' },
+                  { icon: ShieldCheck, label: 'Safety' },
+                ].map((item) => (
+                  <div key={item.label} className="rounded-2xl border border-white/15 bg-white/[0.03] px-3 py-3 text-center">
+                    <item.icon size={16} className="mx-auto text-cyan-100 mb-1" />
+                    <div className="text-[11px] font-semibold text-white/80">{item.label}</div>
+                  </div>
+                ))}
+              </div>
 
-          {/* Stage list */}
-          <div className="w-full space-y-2">
-            {STAGES.map((s, i) => (
-              <motion.div
-                key={s}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: i <= stageIdx ? 1 : 0.2 }}
-                className="flex items-center gap-3 text-xs"
-              >
-                <div
-                  className="w-4 h-4 rounded-full flex-shrink-0 flex items-center justify-center"
-                  style={{
-                    background: i < stageIdx ? '#22c55e' : i === stageIdx ? '#00d4ff' : 'rgba(255,255,255,0.1)',
-                    boxShadow: i === stageIdx ? '0 0 8px rgba(0,212,255,0.6)' : 'none',
-                  }}
-                >
-                  {i < stageIdx ? (
-                    <svg viewBox="0 0 12 12" className="w-2.5 h-2.5" fill="none">
-                      <path d="M2 6l3 3 5-5" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  ) : i === stageIdx ? (
-                    <div className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                  ) : null}
+              <div className="mt-8">
+                <div className="mb-2 flex items-center justify-between text-xs text-white/65 font-medium">
+                  <span>Inference Progress</span>
+                  <span className="text-cyan-100 font-bold">{Math.round(pct)}%</span>
                 </div>
-                <span style={{ color: i <= stageIdx ? '#ffffff' : 'rgba(255,255,255,0.3)' }}>{s}</span>
-              </motion.div>
-            ))}
+                <div className="h-2.5 rounded-full bg-white/10 overflow-hidden">
+                  <motion.div
+                    className="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-300"
+                    style={{ width: `${pct}%`, transition: 'width 0.1s linear' }}
+                  />
+                </div>
+              </div>
+
+              <div className="mt-6 space-y-2.5">
+                {STAGES.map((s, i) => (
+                  <motion.div
+                    key={s.label}
+                    animate={{ opacity: i <= stageIdx ? 1 : 0.35 }}
+                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2"
+                  >
+                    <div className={`h-6 w-6 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                      i < stageIdx
+                        ? 'bg-emerald-500/20 text-emerald-100 border border-emerald-300/35'
+                        : i === stageIdx
+                          ? 'bg-blue-500/20 text-blue-100 border border-blue-300/35'
+                          : 'bg-white/10 text-white/45 border border-white/15'
+                    }`}>
+                      {i < stageIdx ? 'OK' : i === stageIdx ? 'AI' : '...'}
+                    </div>
+                    <span className="text-sm text-white/85">{s.label}</span>
+                    {i === stageIdx && <span className="ml-auto text-[11px] text-cyan-200 font-semibold">Running</span>}
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative">
+              <div className="relative mx-auto h-[340px] w-[340px] max-w-full">
+                <motion.div
+                  className="absolute inset-0 rounded-full border border-dashed border-cyan-300/25"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
+                />
+                <motion.div
+                  className="absolute inset-8 rounded-full border border-blue-300/30"
+                  animate={{ rotate: -360 }}
+                  transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
+                />
+                <div className="absolute inset-16 rounded-full border border-white/20 bg-gradient-to-br from-blue-500/35 to-cyan-400/20 backdrop-blur-xl flex items-center justify-center">
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 3.8, repeat: Infinity, ease: 'linear' }}
+                  >
+                    <Activity size={46} className="text-cyan-100" />
+                  </motion.div>
+                </div>
+                <motion.div
+                  className="absolute left-4 right-4 h-16 rounded-xl"
+                  style={{
+                    background: 'linear-gradient(180deg, rgba(34,211,238,0.18), transparent)',
+                    top: '12%',
+                  }}
+                  animate={{ top: ['12%', '72%', '12%'] }}
+                  transition={{ duration: 2.4, repeat: Infinity, ease: 'linear' }}
+                />
+              </div>
+              <p className="text-center mt-4 text-xs text-white/60">Neural fusion and explainability synthesis active</p>
+            </div>
           </div>
         </div>
       </div>

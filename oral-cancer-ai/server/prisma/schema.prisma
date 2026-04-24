@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Doctor {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime  @default(now())
+  patients     Patient[]
+}
+
+model Patient {
+  id         String   @id @default(uuid())
+  patientId  String   // e.g., P-0042
+  name       String
+  age        Int
+  risk       Int
+  dateStr    String   // e.g., '2 hrs ago' (for simple UI display matching existing)
+  status     String   // 'Review' or 'Done'
+  createdAt  DateTime @default(now())
+  doctorId   String
+  doctor     Doctor   @relation(fields: [doctorId], references: [id])
+}
