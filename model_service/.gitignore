@@ -1,0 +1,40 @@
+# Model Weights (CRITICAL - These are large files!)
+models/
+*.pth
+*.pt
+*.h5
+*.hdf5
+*.pkl
+*.joblib
+*.onnx
+*.pb
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment Variables
+.env
+.env.local
+
+# Logs
+*.log
+logs/
+
+# Docker
+.dockerignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+tmp/
