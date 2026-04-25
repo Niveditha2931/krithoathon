@@ -74,7 +74,7 @@ export default function LoginPage() {
               <Activity size={22} className="text-white" strokeWidth={2.5} />
             </div>
             <div>
-              <div className="text-lg font-black text-white">OralAI</div>
+              <div className="text-lg font-black text-white">OncoVision AI</div>
               <div className="text-brand-200 text-xs">Clinical Diagnosis Platform</div>
             </div>
           </div>
@@ -133,9 +133,9 @@ export default function LoginPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3 }}
               >
-                <p className="section-label mb-3">{isSignUp ? 'Join OralAI' : 'Welcome back'}</p>
+                <p className="section-label mb-3">{isSignUp ? 'Join OncoVision AI' : 'Welcome back'}</p>
                 <h1 className="text-3xl font-black text-ink-900">
-                  {isSignUp ? 'Create Doctor Account' : 'Sign In to OralAI'}
+                  {isSignUp ? 'Create Doctor Account' : 'Sign In to OncoVision AI'}
                 </h1>
                 <p className="text-ink-400 text-sm mt-2">
                   {isSignUp ? 'Set up your clinical account to start diagnosing' : 'Enter your credentials to access the diagnosis platform'}

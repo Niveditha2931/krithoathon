@@ -21,7 +21,7 @@ export default function Navbar({ transparent = false, cta = true }) {
         <div className="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center shadow-blue">
           <Activity size={18} className="text-white" strokeWidth={2.5} />
         </div>
-        <span className="text-base font-black text-ink-900 tracking-tight">OralAI</span>
+        <span className="text-base font-black text-ink-900 tracking-tight">OncoVision AI</span>
         <span className="text-[10px] font-bold text-brand-600 border border-brand-200 bg-brand-50 px-1.5 py-0.5 rounded-md">
           v2
         </span>

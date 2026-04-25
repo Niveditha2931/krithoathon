@@ -21,10 +21,43 @@ model Patient {
   patientId  String   // e.g., P-0042
   name       String
   age        Int
+  gender     String?
+  phone      String?
   risk       Int
   dateStr    String   // e.g., '2 hrs ago' (for simple UI display matching existing)
   status     String   // 'Review' or 'Done'
   createdAt  DateTime @default(now())
   doctorId   String
   doctor     Doctor   @relation(fields: [doctorId], references: [id])
+  
+  // Clinical Risk Factors
+  tobaccoUse              Boolean @default(false)
+  alcoholConsumption      Boolean @default(false)
+  hpvInfection            Boolean @default(false)
+  betelQuidUse            Boolean @default(false)
+  chronicSunExposure      Boolean @default(false)
+  poorOralHygiene         Boolean @default(false)
+  dietFruitsVegetables    String? // 'High', 'Medium', 'Low'
+  familyHistoryCancer     Boolean @default(false)
+  compromisedImmuneSystem Boolean @default(false)
+  
+  // Clinical Symptoms
+  oralLesions             Boolean @default(false)
+  unexplainedBleeding     Boolean @default(false)
+  difficultySwallowing    Boolean @default(false)
+  whiteRedPatches         Boolean @default(false)
+  
+  // Clinical Details
+  lesionSite     String?
+  lesionSize     Int?    // in mm
+  lesionDuration String?
+  painPresent    Boolean @default(false)
+  bleedingPresent Boolean @default(false)
+  lymphNodes     Boolean @default(false)
+  
+  // Genomic Data (stored as JSON)
+  genomicData    String? // JSON string of gene mutations
+  
+  // Image Data
+  imageUrl       String?
 }

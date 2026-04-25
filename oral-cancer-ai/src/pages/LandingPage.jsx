@@ -18,7 +18,7 @@ const stats = [
 ];
 
 const testimonials = [
-  { name: 'Dr. Priya Nair', role: 'Oral Oncologist, AIIMS', text: 'OralAI flagged a lesion my team initially dismissed. The heatmap overlay made the decision easy to communicate.' },
+  { name: 'Dr. Priya Nair', role: 'Oral Oncologist, AIIMS', text: 'OncoVision AI flagged a lesion my team initially dismissed. The heatmap overlay made the decision easy to communicate.' },
   { name: 'Dr. Arun Das', role: 'Maxillofacial Surgeon', text: 'The SHAP explanations are exactly what I need to justify referral decisions. Clinical-grade and lightning fast.' },
 ];
 
@@ -178,7 +178,7 @@ export default function LandingPage() {
         <section id="features" className="py-28 bg-surface-50">
           <div className="max-w-7xl mx-auto px-8">
             <motion.div {...fade(0)} className="text-center mb-16">
-              <div className="section-label mb-3">Why OralAI</div>
+              <div className="section-label mb-3">Why OncoVision AI</div>
               <h2 className="text-4xl font-black text-ink-900">
                 Built for clinicians,<br />powered by science
               </h2>
@@ -248,7 +248,7 @@ export default function LandingPage() {
               <div className="section-label text-brand-200 mb-4">Get Started</div>
               <h2 className="text-4xl font-black text-white mb-4">Ready to diagnose?</h2>
               <p className="text-brand-200 mb-10 text-base">
-                Join 500+ clinicians who rely on OralAI for early detection.
+                Join 500+ clinicians who rely on OncoVision AI for early detection.
               </p>
               <motion.button
                 whileHover={{ scale: 1.05, boxShadow: '0 12px 40px rgba(0,0,0,0.25)' }}
@@ -265,10 +265,11 @@ export default function LandingPage() {
         {/* Footer */}
         <footer className="border-t border-ink-100 py-8">
           <p className="text-center text-xs text-ink-400">
-            © 2026 OralAI Diagnostics · For clinical research use · Not a substitute for professional advice
+            © 2026 OncoVision AI · For clinical research use · Not a substitute for professional advice
           </p>
         </footer>
       </div>
     </PageWrapper>
   );
+
 }

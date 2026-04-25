@@ -14,9 +14,6 @@ import {
   Upload,
   Camera,
   Activity,
-  Microscope,
-  BrainCircuit,
-  Sparkles,
   Shield,
   Phone,
   IdCard,
@@ -24,7 +21,9 @@ import {
   Cigarette,
   Wine,
   HeartPulse,
+  Sparkles,
 } from 'lucide-react';
+import Navbar from '../components/Navbar';
 import PageWrapper from '../components/PageWrapper';
 
 const STEPS = [
@@ -35,65 +34,53 @@ const STEPS = [
   { id: 5, label: 'Review', icon: ClipboardCheck },
 ];
 
-const glowTransition = { duration: 0.35, ease: [0.22, 1, 0.36, 1] };
-
 function FloatingInput({ icon: Icon, label, value, onChange, type = 'text', placeholder = '' }) {
-  const active = (value || '').toString().length > 0;
   return (
     <label className="relative block">
-      <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-cyan-200/70">
-        <Icon size={15} />
+      <div className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-300">
+        <Icon size={16} />
       </div>
       <input
         type={type}
         value={value || ''}
         onChange={onChange}
         placeholder={placeholder}
-        className="peer w-full rounded-2xl border border-white/15 bg-white/[0.04] pl-10 pr-3 pt-6 pb-2.5 text-sm text-white placeholder:text-transparent outline-none transition-all focus:border-cyan-300/70 focus:bg-white/[0.08]"
+        className="field pl-12"
       />
-      <span
-        className={`pointer-events-none absolute left-10 transition-all text-xs ${
-          active
-            ? 'top-2 text-cyan-200/90'
-            : 'top-1/2 -translate-y-1/2 text-white/45 peer-focus:top-2 peer-focus:translate-y-0 peer-focus:text-cyan-200/90'
-        }`}
-      >
+      <span className="absolute left-12 -top-2 bg-white px-1 text-xs text-ink-400 font-medium">
         {label}
       </span>
     </label>
   );
 }
 
-function RiskFactorCard({ icon: Icon, title, desc, active, onClick, tone = 'cyan' }) {
-  const toneMap = {
-    cyan: 'from-cyan-500/25 to-blue-500/20 border-cyan-300/35 shadow-cyan-500/20',
-    amber: 'from-amber-500/25 to-orange-500/20 border-amber-300/35 shadow-amber-500/20',
-    green: 'from-emerald-500/25 to-teal-500/20 border-emerald-300/35 shadow-emerald-500/20',
-  };
+function RiskFactorCard({ icon: Icon, title, desc, active, onClick }) {
   return (
     <motion.button
       type="button"
       whileHover={{ scale: 1.02, y: -2 }}
       whileTap={{ scale: 0.98 }}
       onClick={onClick}
-      className={`w-full rounded-2xl border p-4 text-left transition-all ${
+      className={`w-full rounded-2xl border p-5 text-left transition-all ${
         active
-          ? `bg-gradient-to-br ${toneMap[tone]} shadow-lg`
-          : 'border-white/15 bg-white/[0.03] hover:bg-white/[0.06]'
+          ? 'border-brand-300 bg-brand-50 shadow-md'
+          : 'border-ink-200 bg-white hover:border-brand-200 hover:bg-surface-50'
       }`}
     >
-      <div className="mb-2 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-cyan-200">
-        <Icon size={16} />
+      <div className={`mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl ${
+        active ? 'bg-brand-600 text-white' : 'bg-surface-100 text-ink-400'
+      }`}>
+        <Icon size={20} />
       </div>
-      <div className="text-sm font-semibold text-white">{title}</div>
-      <div className="mt-1 text-xs text-white/55">{desc}</div>
+      <div className="text-sm font-bold text-ink-900">{title}</div>
+      <div className="mt-1 text-xs text-ink-500">{desc}</div>
     </motion.button>
   );
 }
 
 function StepBar({ current }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
+    <div className="card p-4 bg-white shadow-sm">
       <div className="flex items-center gap-2 md:gap-3">
         {STEPS.map((step, i) => {
           const done = current > step.id;
@@ -102,27 +89,25 @@ function StepBar({ current }) {
             <div key={step.id} className="flex items-center flex-1">
               <motion.div
                 animate={{
-                  scale: active ? 1.04 : 1,
-                  boxShadow: active ? '0 0 18px rgba(37,99,235,0.45)' : '0 0 0 rgba(0,0,0,0)',
+                  scale: active ? 1.05 : 1,
                 }}
-                transition={glowTransition}
-                className={`h-9 min-w-9 rounded-xl flex items-center justify-center border text-xs font-bold ${
+                className={`h-10 min-w-10 rounded-xl flex items-center justify-center border-2 text-xs font-bold transition-all ${
                   done
-                    ? 'bg-emerald-500/20 border-emerald-300/40 text-emerald-200'
+                    ? 'bg-emerald-50 border-emerald-500 text-emerald-700'
                     : active
-                      ? 'bg-blue-500/25 border-blue-300/45 text-blue-100'
-                      : 'bg-white/[0.04] border-white/15 text-white/60'
+                      ? 'bg-brand-600 border-brand-600 text-white shadow-blue'
+                      : 'bg-surface-50 border-ink-200 text-ink-400'
                 }`}
               >
-                {done ? <Check size={14} /> : <step.icon size={14} />}
+                {done ? <Check size={16} /> : <step.icon size={16} />}
               </motion.div>
-              <div className="ml-2 hidden sm:block text-[11px] text-white/75 font-semibold">{step.label}</div>
+              <div className="ml-2 hidden sm:block text-xs text-ink-600 font-semibold">{step.label}</div>
               {i < STEPS.length - 1 && (
-                <div className="mx-2 md:mx-3 h-px flex-1 bg-white/10 relative overflow-hidden rounded-full">
+                <div className="mx-2 md:mx-3 h-0.5 flex-1 bg-ink-100 relative overflow-hidden rounded-full">
                   <motion.div
-                    className="absolute left-0 top-0 h-full bg-blue-400"
+                    className="absolute left-0 top-0 h-full bg-brand-600"
                     animate={{ width: done ? '100%' : '0%' }}
-                    transition={{ duration: 0.35 }}
+                    transition={{ duration: 0.3 }}
                   />
                 </div>
               )}
@@ -134,96 +119,13 @@ function StepBar({ current }) {
   );
 }
 
-function LeftVisualPanel({ step }) {
-  return (
-    <div className="relative hidden lg:flex lg:w-[40%] flex-col justify-between p-10 xl:p-12 border-r border-white/10">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(37,99,235,0.28),transparent_45%),radial-gradient(circle_at_80%_70%,rgba(16,185,129,0.12),transparent_40%)]" />
-      <div
-        className="absolute inset-0 opacity-25"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)',
-          backgroundSize: '34px 34px',
-        }}
-      />
-
-      <div className="relative flex items-center gap-3">
-        <div className="h-11 w-11 rounded-2xl bg-blue-500/25 border border-blue-300/35 flex items-center justify-center text-blue-100">
-          <BrainCircuit size={20} />
-        </div>
-        <div>
-          <div className="text-sm font-extrabold text-white tracking-wide">OralAI Console</div>
-          <div className="text-xs text-cyan-100/60">Multimodal Clinical Intelligence</div>
-        </div>
-      </div>
-
-      <div className="relative my-8">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-          className="mx-auto h-56 w-56 rounded-full border border-dashed border-cyan-300/25"
-        />
-        <motion.div
-          animate={{ rotate: -360 }}
-          transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
-          className="absolute inset-10 rounded-full border border-blue-300/20"
-        />
-        <div className="absolute inset-16 rounded-full bg-gradient-to-br from-blue-500/40 to-cyan-400/20 border border-white/20 backdrop-blur-xl flex items-center justify-center">
-          <Microscope size={42} className="text-cyan-100" />
-        </div>
-        <motion.div
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 4, repeat: Infinity }}
-          className="absolute -left-2 top-12 rounded-full bg-white/10 border border-white/20 px-3 py-1 text-[10px] font-semibold text-cyan-100"
-        >
-          DNA SIGNAL
-        </motion.div>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 4.5, repeat: Infinity }}
-          className="absolute -right-1 bottom-16 rounded-full bg-white/10 border border-white/20 px-3 py-1 text-[10px] font-semibold text-blue-100"
-        >
-          LESION MAP
-        </motion.div>
-      </div>
-
-      <div className="relative space-y-5">
-        <div>
-          <div className="text-[11px] uppercase tracking-[0.18em] text-cyan-200/70 mb-2">Realtime Analysis</div>
-          <h2 className="text-3xl xl:text-4xl font-black text-white leading-tight">
-            Analyzing Patient Risk Factors
-          </h2>
-          <p className="mt-3 text-sm text-white/65 leading-relaxed">
-            Step {step} is being captured with structured clinical, genomic and imaging context for AI triage.
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-4">
-          <div className="flex items-center justify-between text-xs text-white/65">
-            <span>System Confidence</span>
-            <span className="font-bold text-cyan-100">Live</span>
-          </div>
-          <div className="mt-2 h-2 rounded-full bg-white/10 overflow-hidden">
-            <motion.div
-              className="h-full bg-gradient-to-r from-cyan-400 to-blue-500"
-              animate={{ width: ['42%', '76%', '58%', '82%'] }}
-              transition={{ duration: 6, repeat: Infinity }}
-            />
-          </div>
-          <div className="mt-2 text-[11px] text-white/50">Dynamic multimodal context assimilation in progress.</div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function Step1({ data, onChange }) {
   return (
-    <div className="space-y-7">
+    <div className="space-y-6">
       <div>
-        <div className="text-[11px] uppercase tracking-[0.14em] text-cyan-200/70">Step 1 • Profile</div>
-        <h3 className="mt-1 text-2xl font-black text-white">Patient Profile</h3>
-        <p className="mt-1 text-sm text-white/60">Capture demographic baseline and behavioral risk factors.</p>
+        <div className="section-label mb-2">Step 1 • Profile</div>
+        <h3 className="text-2xl font-black text-ink-900">Patient Profile</h3>
+        <p className="mt-2 text-sm text-ink-500">Capture demographic baseline and behavioral risk factors.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -234,7 +136,7 @@ function Step1({ data, onChange }) {
       </div>
 
       <div>
-        <div className="mb-2 text-xs text-white/65">Gender</div>
+        <div className="mb-3 text-sm font-semibold text-ink-700">Gender</div>
         <div className="grid grid-cols-3 gap-3">
           {['Male', 'Female', 'Other'].map((g) => {
             const active = data.gender === g;
@@ -245,10 +147,10 @@ function Step1({ data, onChange }) {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => onChange({ ...data, gender: g })}
-                className={`rounded-2xl border py-3 text-sm font-semibold transition-all ${
+                className={`rounded-xl border-2 py-3 text-sm font-bold transition-all ${
                   active
-                    ? 'border-blue-300/50 bg-blue-500/20 text-blue-100 shadow-[0_0_18px_rgba(37,99,235,0.25)]'
-                    : 'border-white/15 bg-white/[0.03] text-white/70 hover:bg-white/[0.06]'
+                    ? 'border-brand-600 bg-brand-50 text-brand-700 shadow-sm'
+                    : 'border-ink-200 bg-white text-ink-600 hover:border-brand-300'
                 }`}
               >
                 {g}
@@ -259,15 +161,14 @@ function Step1({ data, onChange }) {
       </div>
 
       <div>
-        <div className="mb-3 text-xs text-white/65">Risk Factors</div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="mb-3 text-sm font-semibold text-ink-700">Risk Factors</div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <RiskFactorCard
             icon={Cigarette}
             title="Tobacco"
             desc="Current or prior smoking/chewing"
             active={!!data.tobacco}
             onClick={() => onChange({ ...data, tobacco: !data.tobacco })}
-            tone="amber"
           />
           <RiskFactorCard
             icon={Wine}
@@ -275,7 +176,6 @@ function Step1({ data, onChange }) {
             desc="Frequent or heavy consumption"
             active={!!data.alcohol}
             onClick={() => onChange({ ...data, alcohol: !data.alcohol })}
-            tone="cyan"
           />
           <RiskFactorCard
             icon={HeartPulse}
@@ -283,7 +183,6 @@ function Step1({ data, onChange }) {
             desc="Poor hygiene / chronic irritation"
             active={!!data.hygiene}
             onClick={() => onChange({ ...data, hygiene: !data.hygiene })}
-            tone="green"
           />
         </div>
       </div>
@@ -294,88 +193,209 @@ function Step1({ data, onChange }) {
 function Step2({ data, onChange }) {
   const sites = ['Tongue', 'Floor of Mouth', 'Buccal Mucosa', 'Gingiva', 'Palate', 'Lip'];
   const durations = ['< 2 weeks', '2-4 weeks', '1-3 months', '> 3 months'];
+  const dietLevels = ['High', 'Medium', 'Low'];
+
+  const riskFactors = [
+    { key: 'tobaccoUse', label: 'Tobacco Use', icon: Cigarette },
+    { key: 'alcoholConsumption', label: 'Alcohol Consumption', icon: Wine },
+    { key: 'hpvInfection', label: 'HPV Infection', icon: Shield },
+    { key: 'betelQuidUse', label: 'Betel Quid Use', icon: Cigarette },
+    { key: 'chronicSunExposure', label: 'Chronic Sun Exposure', icon: Activity },
+    { key: 'poorOralHygiene', label: 'Poor Oral Hygiene', icon: HeartPulse },
+    { key: 'familyHistoryCancer', label: 'Family History of Cancer', icon: User },
+    { key: 'compromisedImmuneSystem', label: 'Compromised Immune System', icon: Shield },
+  ];
+
+  const symptoms = [
+    { key: 'oralLesions', label: 'Oral Lesions' },
+    { key: 'unexplainedBleeding', label: 'Unexplained Bleeding' },
+    { key: 'difficultySwallowing', label: 'Difficulty Swallowing' },
+    { key: 'whiteRedPatches', label: 'White or Red Patches in Mouth' },
+  ];
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-6">
       <div>
-        <div className="text-[11px] uppercase tracking-[0.14em] text-cyan-200/70">Step 2 • Clinical</div>
-        <h3 className="mt-1 text-2xl font-black text-white">Clinical Characteristics</h3>
-        <p className="mt-1 text-sm text-white/60">Document lesion context and symptom signals.</p>
+        <div className="section-label mb-2">Step 2 • Clinical</div>
+        <h3 className="text-2xl font-black text-ink-900">Clinical Assessment</h3>
+        <p className="mt-2 text-sm text-ink-500">Document risk factors, symptoms, and lesion characteristics.</p>
       </div>
 
+      {/* Risk Factors */}
       <div>
-        <div className="mb-2 text-xs text-white/65">Lesion Site</div>
-        <div className="flex flex-wrap gap-2">
-          {sites.map((s) => (
-            <button
-              key={s}
-              type="button"
-              onClick={() => onChange({ ...data, site: s })}
-              className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all ${
-                data.site === s
-                  ? 'border-blue-300/50 bg-blue-500/20 text-blue-100'
-                  : 'border-white/15 bg-white/[0.03] text-white/70 hover:bg-white/[0.06]'
-              }`}
-            >
-              {s}
-            </button>
-          ))}
+        <div className="mb-3 text-sm font-bold text-ink-900">Risk Factors</div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {riskFactors.map(({ key, label, icon: Icon }) => {
+            const active = !!data[key];
+            return (
+              <motion.button
+                key={key}
+                type="button"
+                whileHover={{ scale: 1.01 }}
+                whileTap={{ scale: 0.99 }}
+                onClick={() => onChange({ ...data, [key]: !data[key] })}
+                className={`flex items-center justify-between p-4 rounded-xl border-2 transition-all ${
+                  active
+                    ? 'border-brand-600 bg-brand-50'
+                    : 'border-ink-200 bg-white hover:border-brand-300'
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <Icon size={18} className={active ? 'text-brand-600' : 'text-ink-400'} />
+                  <span className={`text-sm font-semibold ${active ? 'text-brand-700' : 'text-ink-700'}`}>
+                    {label}
+                  </span>
+                </div>
+                <div className={`text-xs font-bold px-3 py-1 rounded-full ${
+                  active ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-500'
+                }`}>
+                  {active ? 'Yes' : 'No'}
+                </div>
+              </motion.button>
+            );
+          })}
         </div>
       </div>
 
+      {/* Diet */}
       <div>
-        <div className="mb-2 flex items-center justify-between text-xs text-white/65">
-          <span>Lesion Size</span>
-          <span className="rounded-full bg-blue-500/20 border border-blue-300/40 px-2.5 py-0.5 text-blue-100 font-bold">{data.size || 10} mm</span>
+        <div className="mb-3 text-sm font-bold text-ink-900">Diet (Fruits & Vegetables Intake)</div>
+        <div className="grid grid-cols-3 gap-3">
+          {dietLevels.map((level) => {
+            const active = data.dietFruitsVegetables === level;
+            return (
+              <motion.button
+                key={level}
+                type="button"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => onChange({ ...data, dietFruitsVegetables: level })}
+                className={`rounded-xl border-2 py-3 text-sm font-bold transition-all ${
+                  active
+                    ? 'border-brand-600 bg-brand-50 text-brand-700 shadow-sm'
+                    : 'border-ink-200 bg-white text-ink-600 hover:border-brand-300'
+                }`}
+              >
+                {level}
+              </motion.button>
+            );
+          })}
         </div>
-        <input
-          type="range"
-          min="1"
-          max="50"
-          value={data.size || 10}
-          onChange={(e) => onChange({ ...data, size: e.target.value })}
-          className="w-full accent-blue-500"
-        />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <div className="mb-2 text-xs text-white/65">Duration</div>
-          <select
-            value={data.duration || ''}
-            onChange={(e) => onChange({ ...data, duration: e.target.value })}
-            className="w-full rounded-2xl border border-white/15 bg-white/[0.04] px-3 py-3 text-sm text-white outline-none"
-          >
-            <option value="">Select duration</option>
-            {durations.map((d) => <option key={d} value={d}>{d}</option>)}
-          </select>
+      {/* Symptoms */}
+      <div>
+        <div className="mb-3 text-sm font-bold text-ink-900">Clinical Symptoms</div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {symptoms.map(({ key, label }) => {
+            const active = !!data[key];
+            return (
+              <motion.button
+                key={key}
+                type="button"
+                whileHover={{ scale: 1.01 }}
+                whileTap={{ scale: 0.99 }}
+                onClick={() => onChange({ ...data, [key]: !data[key] })}
+                className={`flex items-center justify-between p-4 rounded-xl border-2 transition-all ${
+                  active
+                    ? 'border-amber-500 bg-amber-50'
+                    : 'border-ink-200 bg-white hover:border-amber-300'
+                }`}
+              >
+                <span className={`text-sm font-semibold ${active ? 'text-amber-700' : 'text-ink-700'}`}>
+                  {label}
+                </span>
+                <div className={`text-xs font-bold px-3 py-1 rounded-full ${
+                  active ? 'bg-amber-600 text-white' : 'bg-ink-100 text-ink-500'
+                }`}>
+                  {active ? 'Yes' : 'No'}
+                </div>
+              </motion.button>
+            );
+          })}
         </div>
-        <div>
-          <div className="mb-2 text-xs text-white/65">Clinical Flags</div>
-          <div className="flex items-center gap-2">
-            {[
-              ['Pain', 'pain'],
-              ['Bleeding', 'bleeding'],
-              ['Lymph', 'lymph'],
-            ].map(([label, key]) => {
-              const active = !!data[key];
-              return (
-                <motion.button
-                  key={key}
+      </div>
+
+      {/* Lesion Details */}
+      <div className="pt-4 border-t border-ink-100">
+        <div className="mb-3 text-sm font-bold text-ink-900">Lesion Details (if applicable)</div>
+        
+        <div className="space-y-4">
+          <div>
+            <div className="mb-2 text-xs font-semibold text-ink-600">Lesion Site</div>
+            <div className="flex flex-wrap gap-2">
+              {sites.map((s) => (
+                <button
+                  key={s}
                   type="button"
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => onChange({ ...data, [key]: !data[key] })}
-                  className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-all ${
-                    active
-                      ? 'border-amber-300/50 bg-amber-500/20 text-amber-100'
-                      : 'border-white/15 bg-white/[0.03] text-white/65'
+                  onClick={() => onChange({ ...data, lesionSite: s })}
+                  className={`rounded-xl border-2 px-4 py-2 text-xs font-bold transition-all ${
+                    data.lesionSite === s
+                      ? 'border-brand-600 bg-brand-50 text-brand-700'
+                      : 'border-ink-200 bg-white text-ink-600 hover:border-brand-300'
                   }`}
                 >
-                  {label}
-                </motion.button>
-              );
-            })}
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div className="mb-2 flex items-center justify-between text-xs font-semibold text-ink-600">
+              <span>Lesion Size</span>
+              <span className="rounded-full bg-brand-50 border border-brand-200 px-3 py-1 text-brand-700 font-bold">{data.lesionSize || 10} mm</span>
+            </div>
+            <input
+              type="range"
+              min="1"
+              max="50"
+              value={data.lesionSize || 10}
+              onChange={(e) => onChange({ ...data, lesionSize: e.target.value })}
+              className="w-full accent-brand-600"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <div className="mb-2 text-xs font-semibold text-ink-600">Duration</div>
+              <select
+                value={data.lesionDuration || ''}
+                onChange={(e) => onChange({ ...data, lesionDuration: e.target.value })}
+                className="field"
+              >
+                <option value="">Select duration</option>
+                {durations.map((d) => <option key={d} value={d}>{d}</option>)}
+              </select>
+            </div>
+            <div>
+              <div className="mb-2 text-xs font-semibold text-ink-600">Additional Flags</div>
+              <div className="flex items-center gap-2">
+                {[
+                  ['Pain', 'painPresent'],
+                  ['Bleeding', 'bleedingPresent'],
+                  ['Lymph Nodes', 'lymphNodes'],
+                ].map(([label, key]) => {
+                  const active = !!data[key];
+                  return (
+                    <motion.button
+                      key={key}
+                      type="button"
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.97 }}
+                      onClick={() => onChange({ ...data, [key]: !data[key] })}
+                      className={`rounded-full border-2 px-3 py-1.5 text-xs font-bold transition-all ${
+                        active
+                          ? 'border-red-500 bg-red-50 text-red-700'
+                          : 'border-ink-200 bg-white text-ink-600'
+                      }`}
+                    >
+                      {label}
+                    </motion.button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -388,20 +408,20 @@ function Step3({ data, onChange }) {
   const statuses = ['Positive', 'Negative', 'Unknown'];
 
   const badgeClass = (status) => {
-    if (status === 'Positive') return 'bg-red-500/15 text-red-100 border-red-300/40';
-    if (status === 'Negative') return 'bg-emerald-500/15 text-emerald-100 border-emerald-300/40';
-    return 'bg-amber-500/15 text-amber-100 border-amber-300/40';
+    if (status === 'Positive') return 'bg-red-50 text-red-700 border-red-300';
+    if (status === 'Negative') return 'bg-emerald-50 text-emerald-700 border-emerald-300';
+    return 'bg-amber-50 text-amber-700 border-amber-300';
   };
 
   return (
     <div className="space-y-6">
       <div>
-        <div className="text-[11px] uppercase tracking-[0.14em] text-cyan-200/70">Step 3 • Genomic</div>
-        <h3 className="mt-1 text-2xl font-black text-white">Genomic Mutation Matrix</h3>
-        <p className="mt-1 text-sm text-white/60">Use status badges to encode mutation outcomes.</p>
+        <div className="section-label mb-2">Step 3 • Genomic</div>
+        <h3 className="text-2xl font-black text-ink-900">Genomic Mutation Matrix</h3>
+        <p className="mt-2 text-sm text-ink-500">Use status badges to encode mutation outcomes.</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {genes.map((gene, idx) => {
           const status = data[gene] || 'Unknown';
           return (
@@ -410,13 +430,13 @@ function Step3({ data, onChange }) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.03 }}
-              className="rounded-2xl border border-white/15 bg-white/[0.04] p-3"
+              className="card p-4 bg-white"
             >
-              <div className="mb-2 flex items-center justify-between">
-                <div className="text-sm font-bold text-white">{gene}</div>
-                <span className={`rounded-full border px-2 py-1 text-[11px] font-semibold ${badgeClass(status)}`}>{status}</span>
+              <div className="mb-3 flex items-center justify-between">
+                <div className="text-sm font-bold text-ink-900">{gene}</div>
+                <span className={`rounded-full border px-2.5 py-1 text-xs font-bold ${badgeClass(status)}`}>{status}</span>
               </div>
-              <div className="flex gap-1.5">
+              <div className="flex gap-2">
                 {statuses.map((s) => (
                   <motion.button
                     key={s}
@@ -424,8 +444,8 @@ function Step3({ data, onChange }) {
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
                     onClick={() => onChange({ ...data, [gene]: s })}
-                    className={`flex-1 rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition-all ${
-                      s === status ? badgeClass(s) : 'border-white/15 bg-white/[0.02] text-white/65'
+                    className={`flex-1 rounded-lg border-2 px-2 py-1.5 text-xs font-bold transition-all ${
+                      s === status ? badgeClass(s) : 'border-ink-200 bg-white text-ink-600'
                     }`}
                   >
                     {s}
@@ -460,37 +480,29 @@ function Step4({ data, onChange }) {
   return (
     <div className="space-y-6">
       <div>
-        <div className="text-[11px] uppercase tracking-[0.14em] text-cyan-200/70">Step 4 • Imaging</div>
-        <h3 className="mt-1 text-2xl font-black text-white">Oral Image Upload</h3>
-        <p className="mt-1 text-sm text-white/60">Drop intraoral capture for visual lesion analysis.</p>
+        <div className="section-label mb-2">Step 4 • Imaging</div>
+        <h3 className="text-2xl font-black text-ink-900">Oral Image Upload</h3>
+        <p className="mt-2 text-sm text-ink-500">Drop intraoral capture for visual lesion analysis.</p>
       </div>
 
       <div
         {...getRootProps()}
-        className={`relative overflow-hidden rounded-3xl border-2 border-dashed p-10 md:p-12 text-center cursor-pointer transition-all ${
+        className={`relative overflow-hidden rounded-2xl border-2 border-dashed p-12 text-center cursor-pointer transition-all ${
           isDragActive
-            ? 'border-cyan-300/70 bg-cyan-500/10'
-            : 'border-white/20 bg-white/[0.04] hover:border-cyan-300/50'
+            ? 'border-brand-500 bg-brand-50'
+            : 'border-ink-200 bg-surface-50 hover:border-brand-400 hover:bg-brand-50/50'
         }`}
       >
         <input {...getInputProps()} />
-        <motion.div
-          className="absolute inset-0 pointer-events-none"
-          animate={{ opacity: [0.15, 0.4, 0.15] }}
-          transition={{ duration: 2.3, repeat: Infinity }}
-          style={{
-            background: 'linear-gradient(120deg, transparent 20%, rgba(49,199,255,0.22) 50%, transparent 80%)',
-          }}
-        />
-        <div className="relative flex flex-col items-center gap-4">
-          <div className="h-20 w-20 rounded-3xl border border-white/20 bg-white/10 flex items-center justify-center text-cyan-100">
-            <Upload size={30} />
+        <div className="flex flex-col items-center gap-4">
+          <div className="h-20 w-20 rounded-2xl border-2 border-brand-200 bg-brand-50 flex items-center justify-center text-brand-600">
+            <Upload size={32} />
           </div>
           <div>
-            <div className="text-lg font-bold text-white">Drag & drop oral scan</div>
-            <div className="mt-1 text-xs text-white/60">PNG / JPG / WEBP • max 10MB • min 800x600</div>
+            <div className="text-lg font-bold text-ink-900">Drag & drop oral scan</div>
+            <div className="mt-1 text-sm text-ink-500">PNG / JPG / WEBP • max 10MB • min 800x600</div>
           </div>
-          <span className="rounded-xl bg-blue-500 px-4 py-2 text-xs font-semibold text-white shadow-[0_0_20px_rgba(37,99,235,0.4)]">
+          <span className="btn-primary px-6 py-2.5 text-sm">
             Browse Files
           </span>
         </div>
@@ -500,25 +512,20 @@ function Step4({ data, onChange }) {
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border border-white/20 bg-white/[0.04] p-4"
+          className="card p-4 bg-white"
         >
-          <div className="mb-2 flex items-center justify-between">
-            <div className="text-sm font-semibold text-white">Scan Preview</div>
-            <div className="text-[11px] rounded-full border border-cyan-300/40 bg-cyan-500/15 px-2 py-1 text-cyan-100 font-semibold">Scan in progress</div>
+          <div className="mb-3 flex items-center justify-between">
+            <div className="text-sm font-bold text-ink-900">Scan Preview</div>
+            <div className="text-xs rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-brand-700 font-bold">Ready</div>
           </div>
-          <div className="relative rounded-2xl overflow-hidden border border-white/15">
-            <img src={preview} alt="preview" className="w-full max-h-72 object-contain bg-[#081426]" />
-            <motion.div
-              animate={{ y: ['0%', '100%'] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: 'linear' }}
-              className="absolute left-0 right-0 h-10 bg-gradient-to-b from-cyan-300/20 to-transparent"
-            />
+          <div className="relative rounded-xl overflow-hidden border border-ink-200">
+            <img src={preview} alt="preview" className="w-full max-h-72 object-contain bg-surface-50" />
           </div>
         </motion.div>
       )}
 
-      <button type="button" className="w-full rounded-2xl border border-white/20 bg-white/[0.04] py-3 text-sm font-semibold text-white/85 hover:bg-white/[0.07] transition-all">
-        <Camera size={16} className="inline mr-2" /> Capture from Camera
+      <button type="button" className="btn-outline w-full">
+        <Camera size={18} /> Capture from Camera
       </button>
     </div>
   );
@@ -526,42 +533,82 @@ function Step4({ data, onChange }) {
 
 function Step5({ allData }) {
   const genomicPositive = Object.entries(allData.genomic || {}).filter(([, v]) => v === 'Positive').length;
+  
+  const countRiskFactors = () => {
+    const factors = [
+      'tobaccoUse', 'alcoholConsumption', 'hpvInfection', 'betelQuidUse',
+      'chronicSunExposure', 'poorOralHygiene', 'familyHistoryCancer', 'compromisedImmuneSystem'
+    ];
+    return factors.filter(f => allData.clinical?.[f]).length;
+  };
+  
+  const countSymptoms = () => {
+    const symptoms = ['oralLesions', 'unexplainedBleeding', 'difficultySwallowing', 'whiteRedPatches'];
+    return symptoms.filter(s => allData.clinical?.[s]).length;
+  };
+  
   return (
     <div className="space-y-6">
       <div>
-        <div className="text-[11px] uppercase tracking-[0.14em] text-cyan-200/70">Step 5 • Review</div>
-        <h3 className="mt-1 text-2xl font-black text-white">Review & Run AI Analysis</h3>
-        <p className="mt-1 text-sm text-white/60">Validate captured signals before multimodal inference.</p>
+        <div className="section-label mb-2">Step 5 • Review</div>
+        <h3 className="text-2xl font-black text-ink-900">Review & Run AI Analysis</h3>
+        <p className="mt-2 text-sm text-ink-500">Validate captured signals before multimodal inference.</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-4">
-          <div className="text-xs text-white/60">Patient</div>
-          <div className="mt-1 text-sm font-semibold text-white">{allData.profile?.name || 'Unnamed patient'}</div>
-          <div className="mt-2 text-xs text-white/55">ID: {allData.profile?.pid || '-'} • Age: {allData.profile?.age || '-'}</div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="card p-4 bg-white">
+          <div className="text-xs text-ink-400 font-semibold mb-1">Patient Profile</div>
+          <div className="text-sm font-bold text-ink-900">{allData.profile?.name || 'Unnamed patient'}</div>
+          <div className="mt-2 text-xs text-ink-500">
+            ID: {allData.profile?.pid || '-'} • Age: {allData.profile?.age || '-'} • Gender: {allData.profile?.gender || '-'}
+          </div>
         </div>
-        <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-4">
-          <div className="text-xs text-white/60">Clinical Summary</div>
-          <div className="mt-1 text-sm font-semibold text-white">{allData.clinical?.site || 'Site not selected'}</div>
-          <div className="mt-2 text-xs text-white/55">Size: {allData.clinical?.size || 10} mm • Duration: {allData.clinical?.duration || '-'}</div>
+        
+        <div className="card p-4 bg-white">
+          <div className="text-xs text-ink-400 font-semibold mb-1">Risk Factors</div>
+          <div className="text-sm font-bold text-ink-900">{countRiskFactors()} factors identified</div>
+          <div className="mt-2 text-xs text-ink-500">
+            Diet: {allData.clinical?.dietFruitsVegetables || 'Not specified'}
+          </div>
         </div>
-        <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-4">
-          <div className="text-xs text-white/60">Genomic Signals</div>
-          <div className="mt-1 text-sm font-semibold text-white">{genomicPositive} positive markers</div>
-          <div className="mt-2 text-xs text-white/55">Panel status encoded for TP53, CDKN2A, PIK3CA and others.</div>
+        
+        <div className="card p-4 bg-white">
+          <div className="text-xs text-ink-400 font-semibold mb-1">Clinical Symptoms</div>
+          <div className="text-sm font-bold text-ink-900">{countSymptoms()} symptoms present</div>
+          <div className="mt-2 text-xs text-ink-500">
+            Requires clinical attention
+          </div>
         </div>
-        <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-4">
-          <div className="text-xs text-white/60">Imaging</div>
-          <div className="mt-1 text-sm font-semibold text-white">{allData.image?.image ? 'Scan attached' : 'No scan attached'}</div>
-          <div className="mt-2 text-xs text-white/55">GradCAM and explainability will be generated post-inference.</div>
+        
+        <div className="card p-4 bg-white">
+          <div className="text-xs text-ink-400 font-semibold mb-1">Lesion Details</div>
+          <div className="text-sm font-bold text-ink-900">{allData.clinical?.lesionSite || 'Not specified'}</div>
+          <div className="mt-2 text-xs text-ink-500">
+            Size: {allData.clinical?.lesionSize || 10} mm • Duration: {allData.clinical?.lesionDuration || '-'}
+          </div>
+        </div>
+        
+        <div className="card p-4 bg-white">
+          <div className="text-xs text-ink-400 font-semibold mb-1">Genomic Signals</div>
+          <div className="text-sm font-bold text-ink-900">{genomicPositive} positive markers</div>
+          <div className="mt-2 text-xs text-ink-500">Panel status encoded for TP53, CDKN2A, PIK3CA and others.</div>
+        </div>
+        
+        <div className="card p-4 bg-white">
+          <div className="text-xs text-ink-400 font-semibold mb-1">Imaging</div>
+          <div className="text-sm font-bold text-ink-900">{allData.image?.image ? 'Scan attached' : 'No scan attached'}</div>
+          <div className="mt-2 text-xs text-ink-500">GradCAM and explainability will be generated post-inference.</div>
         </div>
       </div>
 
-      <div className="rounded-2xl border border-blue-300/35 bg-blue-500/15 p-4 flex items-start gap-3">
-        <Shield size={18} className="text-cyan-100 mt-0.5" />
+      <div className="rounded-2xl border border-brand-200 bg-brand-50 p-4 flex items-start gap-3">
+        <Shield size={20} className="text-brand-600 mt-0.5" />
         <div>
-          <div className="text-sm font-bold text-white">Clinical AI Safety Checks Ready</div>
-          <div className="text-xs text-white/65 mt-1">Model confidence calibration, feature explainability and triage recommendation will be included.</div>
+          <div className="text-sm font-bold text-ink-900">Clinical AI Safety Checks Ready</div>
+          <div className="text-xs text-ink-600 mt-1">
+            All {countRiskFactors()} risk factors, {countSymptoms()} symptoms, and {genomicPositive} genomic markers will be analyzed. 
+            Model confidence calibration, feature explainability and triage recommendation will be included.
+          </div>
         </div>
       </div>
     </div>
@@ -574,31 +621,26 @@ function LaunchOverlay() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[90] bg-[#070f1f]/95 backdrop-blur-xl flex items-center justify-center"
+      className="fixed inset-0 z-[90] bg-white/95 backdrop-blur-xl flex items-center justify-center"
     >
       <div className="w-full max-w-2xl px-8 text-center">
-        <div className="relative mx-auto h-40 w-40">
+        <div className="relative mx-auto h-32 w-32 mb-8">
           <motion.div
-            className="absolute inset-0 rounded-full border border-cyan-300/30"
+            className="absolute inset-0 rounded-full border-4 border-brand-200"
             animate={{ rotate: 360 }}
-            transition={{ duration: 7, repeat: Infinity, ease: 'linear' }}
+            transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
           />
-          <motion.div
-            className="absolute inset-5 rounded-full border border-blue-300/40"
-            animate={{ rotate: -360 }}
-            transition={{ duration: 5, repeat: Infinity, ease: 'linear' }}
-          />
-          <div className="absolute inset-10 rounded-full bg-gradient-to-br from-blue-500/40 to-cyan-400/25 border border-white/20 flex items-center justify-center">
-            <BrainCircuit size={34} className="text-cyan-100" />
+          <div className="absolute inset-4 rounded-full bg-brand-600 flex items-center justify-center">
+            <Activity size={40} className="text-white" />
           </div>
         </div>
-        <h3 className="mt-8 text-2xl font-black text-white">Analyzing multimodal patient data...</h3>
-        <p className="mt-2 text-sm text-white/65">Clinical + genomic + imaging models are synchronizing for risk prediction.</p>
-        <div className="mt-6 h-2 w-full rounded-full bg-white/10 overflow-hidden">
+        <h3 className="text-3xl font-black text-ink-900">Analyzing multimodal patient data...</h3>
+        <p className="mt-3 text-base text-ink-500">Clinical + genomic + imaging models are synchronizing for risk prediction.</p>
+        <div className="mt-8 h-2 w-full rounded-full bg-surface-100 overflow-hidden">
           <motion.div
-            className="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-300"
+            className="h-full bg-brand-600"
             animate={{ x: ['-100%', '100%'] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: 'linear' }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
           />
         </div>
       </div>
@@ -610,6 +652,8 @@ export default function WizardPage() {
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [isLaunching, setLaunching] = useState(false);
+  const [isSaving, setSaving] = useState(false);
+  const [patientId, setPatientId] = useState(null); // Track created patient ID
   const [profileData, setProfile] = useState({});
   const [clinData, setClinical] = useState({});
   const [genomData, setGenomic] = useState({});
@@ -617,96 +661,224 @@ export default function WizardPage() {
 
   const allData = { profile: profileData, clinical: clinData, genomic: genomData, image: imgData };
 
-  const next = () => {
+  const savePatientData = async (currentStep) => {
+    setSaving(true);
+    
+    try {
+      const token = localStorage.getItem('oral_ai_token');
+      
+      const patientData = {
+        // Profile
+        patientId: profileData.pid || `P-${Date.now()}`,
+        name: profileData.name || 'Unnamed Patient',
+        age: profileData.age || 0,
+        gender: profileData.gender,
+        phone: profileData.phone,
+        
+        // Clinical risk factors from Step 2
+        tobaccoUse: clinData.tobaccoUse,
+        alcoholConsumption: clinData.alcoholConsumption,
+        hpvInfection: clinData.hpvInfection,
+        betelQuidUse: clinData.betelQuidUse,
+        chronicSunExposure: clinData.chronicSunExposure,
+        poorOralHygiene: clinData.poorOralHygiene,
+        dietFruitsVegetables: clinData.dietFruitsVegetables,
+        familyHistoryCancer: clinData.familyHistoryCancer,
+        compromisedImmuneSystem: clinData.compromisedImmuneSystem,
+        
+        // Clinical symptoms
+        oralLesions: clinData.oralLesions,
+        unexplainedBleeding: clinData.unexplainedBleeding,
+        difficultySwallowing: clinData.difficultySwallowing,
+        whiteRedPatches: clinData.whiteRedPatches,
+        
+        // Lesion details
+        lesionSite: clinData.lesionSite,
+        lesionSize: clinData.lesionSize,
+        lesionDuration: clinData.lesionDuration,
+        painPresent: clinData.painPresent,
+        bleedingPresent: clinData.bleedingPresent,
+        lymphNodes: clinData.lymphNodes,
+        
+        // Genomic data
+        genomicData: genomData,
+        
+        // Image
+        imageUrl: imgData.imageUrl,
+        
+        // Metadata
+        risk: 0, // Will be calculated by AI
+        status: currentStep === 5 ? 'Review' : 'Draft'
+      };
+      
+      let response;
+      
+      if (patientId) {
+        // Update existing patient
+        response = await fetch(`http://localhost:3001/api/patients/${patientId}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(patientData)
+        });
+      } else {
+        // Create new patient
+        response = await fetch('http://localhost:3001/api/patients', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(patientData)
+        });
+      }
+      
+      if (!response.ok) {
+        throw new Error('Failed to save patient data');
+      }
+      
+      const savedPatient = await response.json();
+      
+      // Store patient ID for subsequent updates
+      if (!patientId) {
+        setPatientId(savedPatient.id);
+      }
+      
+      setSaving(false);
+      return savedPatient;
+    } catch (error) {
+      console.error('Error saving patient:', error);
+      setSaving(false);
+      throw error;
+    }
+  };
+
+  const next = async () => {
     if (step < 5) {
-      setStep((s) => s + 1);
+      // Save current data before moving to next step
+      try {
+        await savePatientData(step);
+        setStep((s) => s + 1);
+      } catch (error) {
+        alert('Failed to save data. Please try again.');
+      }
       return;
     }
+    
+    // Final submit - save and navigate to processing
     setLaunching(true);
-    setTimeout(() => navigate('/processing'), 1600);
+    
+    try {
+      const savedPatient = await savePatientData(5);
+      
+      // Navigate to processing page with patient ID
+      setTimeout(() => navigate('/processing', { state: { patientId: savedPatient.id } }), 1600);
+    } catch (error) {
+      alert('Failed to save patient data. Please try again.');
+      setLaunching(false);
+    }
   };
 
   const back = () => {
     if (step > 1) setStep((s) => s - 1);
-    else navigate('/dashboard');
+    else navigate('/patients');
   };
 
   return (
     <PageWrapper>
-      <div className="min-h-screen bg-gradient-to-br from-[#0B1F3A] via-[#0F172A] to-[#081426] text-white relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none opacity-35" style={{ background: 'radial-gradient(circle at 80% 15%, rgba(37,99,235,0.35), transparent 35%)' }} />
-        <div className="absolute -right-28 -top-20 h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl pointer-events-none" />
-        <div className="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
+      <div className="min-h-screen bg-surface-50">
+        <Navbar />
 
-        <div className="relative z-10 flex min-h-screen">
-          <LeftVisualPanel step={step} />
-
-          <div className="w-full lg:w-[60%] p-4 sm:p-6 lg:p-10 flex items-center justify-center">
-            <div className="w-full max-w-4xl rounded-[28px] border border-white/10 bg-white/[0.05] backdrop-blur-xl shadow-[0_18px_60px_rgba(4,10,23,0.45)] overflow-hidden">
-              <div className="flex items-center justify-between px-5 sm:px-7 py-4 border-b border-white/10 bg-white/[0.03]">
-                <div className="flex items-center gap-2.5">
-                  <div className="h-9 w-9 rounded-xl bg-blue-500/25 border border-blue-300/40 flex items-center justify-center">
-                    <Activity size={16} className="text-blue-100" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-extrabold tracking-wide">New Patient Analysis</div>
-                    <div className="text-[11px] text-white/55">AI-enabled multimodal intake workflow</div>
-                  </div>
+        <main className="max-w-7xl mx-auto px-8 pt-28 pb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            {/* Header */}
+            <div className="mb-8">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="h-12 w-12 rounded-2xl bg-brand-600 flex items-center justify-center shadow-blue">
+                  <Activity size={24} className="text-white" />
                 </div>
-                <button onClick={() => navigate('/dashboard')} className="text-xs text-white/60 hover:text-white transition-colors">Cancel</button>
-              </div>
-
-              <div className="px-5 sm:px-7 pt-5">
-                <StepBar current={step} />
-              </div>
-
-              <div className="px-5 sm:px-7 pb-6 pt-5">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={step}
-                    initial={{ opacity: 0, x: 36 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -36 }}
-                    transition={glowTransition}
-                  >
-                    {step === 1 && <Step1 data={profileData} onChange={setProfile} />}
-                    {step === 2 && <Step2 data={clinData} onChange={setClinical} />}
-                    {step === 3 && <Step3 data={genomData} onChange={setGenomic} />}
-                    {step === 4 && <Step4 data={imgData} onChange={setImage} />}
-                    {step === 5 && <Step5 allData={allData} />}
-                  </motion.div>
-                </AnimatePresence>
-
-                <div className="mt-7 pt-5 border-t border-white/10 flex items-center justify-between">
-                  <button onClick={back} className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-4 py-2 text-sm font-semibold text-white/85 hover:bg-white/[0.08] transition-all">
-                    <ChevronLeft size={15} /> Back
-                  </button>
-
-                  <div className="hidden sm:flex items-center gap-1.5">
-                    {STEPS.map((s) => (
-                      <div key={s.id} className={`h-1.5 rounded-full transition-all ${s.id === step ? 'w-7 bg-blue-400' : s.id < step ? 'w-4 bg-cyan-300/75' : 'w-4 bg-white/20'}`} />
-                    ))}
-                  </div>
-
-                  <motion.button
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={next}
-                    className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white transition-all ${
-                      step === 5
-                        ? 'bg-gradient-to-r from-blue-500 to-cyan-400 shadow-[0_0_22px_rgba(37,99,235,0.5)] animate-pulse'
-                        : 'bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-cyan-500'
-                    }`}
-                  >
-                    {step === 5 ? <><Sparkles size={15} /> Run AI Analysis</> : <>Next <ChevronRight size={15} /></>}
-                  </motion.button>
+                <div>
+                  <h1 className="text-3xl font-black text-ink-900">New Patient Analysis</h1>
+                  <p className="text-sm text-ink-500">AI-enabled multimodal intake workflow</p>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
 
-        <AnimatePresence>{isLaunching && <LaunchOverlay />}</AnimatePresence>
+            {/* Step Progress */}
+            <div className="mb-8">
+              <StepBar current={step} />
+            </div>
+
+            {/* Main Content Card */}
+            <div className="card p-8 bg-white shadow-lg">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={step}
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -20 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {step === 1 && <Step1 data={profileData} onChange={setProfile} />}
+                  {step === 2 && <Step2 data={clinData} onChange={setClinical} />}
+                  {step === 3 && <Step3 data={genomData} onChange={setGenomic} />}
+                  {step === 4 && <Step4 data={imgData} onChange={setImage} />}
+                  {step === 5 && <Step5 allData={allData} />}
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Navigation */}
+              <div className="mt-8 pt-6 border-t border-ink-100 flex items-center justify-between">
+                <button onClick={back} className="btn-outline" disabled={isSaving}>
+                  <ChevronLeft size={18} /> Back
+                </button>
+
+                <div className="hidden sm:flex items-center gap-2">
+                  {STEPS.map((s) => (
+                    <div 
+                      key={s.id} 
+                      className={`h-2 rounded-full transition-all ${
+                        s.id === step ? 'w-8 bg-brand-600' : s.id < step ? 'w-6 bg-brand-400' : 'w-6 bg-ink-200'
+                      }`} 
+                    />
+                  ))}
+                </div>
+
+                <motion.button
+                  whileHover={{ scale: isSaving ? 1 : 1.03 }}
+                  whileTap={{ scale: isSaving ? 1 : 0.98 }}
+                  onClick={next}
+                  disabled={isSaving}
+                  className={`btn-primary ${isSaving ? 'opacity-70 cursor-not-allowed' : ''}`}
+                >
+                  {isSaving ? (
+                    <>
+                      <Activity size={18} className="animate-spin" /> Saving...
+                    </>
+                  ) : step === 5 ? (
+                    <>
+                      <Sparkles size={18} /> Run Analysis
+                    </>
+                  ) : (
+                    <>
+                      Save & Next <ChevronRight size={18} />
+                    </>
+                  )}
+                </motion.button>
+              </div>
+            </div>
+          </motion.div>
+        </main>
+
+        <AnimatePresence>
+          {isLaunching && <LaunchOverlay />}
+        </AnimatePresence>
       </div>
     </PageWrapper>
   );

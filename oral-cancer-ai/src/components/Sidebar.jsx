@@ -4,6 +4,7 @@ import {
   LayoutDashboard, Users, PlusCircle, FileText, Settings,
   Activity, LogOut, Stethoscope, ChevronRight
 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 const navItems = [
   { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
@@ -16,6 +17,7 @@ const navItems = [
 export default function Sidebar() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { user, logout } = useAuth();
 
   return (
     <motion.aside
@@ -41,7 +43,7 @@ export default function Sidebar() {
           <Stethoscope size={20} className="text-navy-900" strokeWidth={2.5} />
         </div>
         <div>
-          <div className="text-sm font-bold text-white">OralAI</div>
+          <div className="text-sm font-bold text-white">OncoVision AI</div>
           <div className="text-xs text-white/40">Diagnosis System</div>
         </div>
       </div>
@@ -71,11 +73,11 @@ export default function Sidebar() {
       {/* Bottom */}
       <div className="p-4 border-t border-white/5">
         <div className="glass-card p-3 flex items-center gap-3 mb-3">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-neon-blue to-purple-600 flex items-center justify-center text-xs font-bold text-white">
-            Dr
+          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-neon-blue to-purple-600 flex items-center justify-center text-xs font-bold text-white uppercase">
+            {user?.name ? user.name.slice(0, 2) : 'Dr'}
           </div>
           <div className="flex-1 min-w-0">
-            <div className="text-xs font-semibold text-white truncate">Dr. Aanya Sharma</div>
+            <div className="text-xs font-semibold text-white truncate">{user?.name ? `Dr. ${user.name}` : 'Doctor'}</div>
             <div className="text-xs text-white/40 truncate flex items-center gap-1">
               <Activity size={10} className="text-green-400" />
               <span>Online</span>
@@ -83,7 +85,10 @@ export default function Sidebar() {
           </div>
         </div>
         <button
-          onClick={() => navigate('/')}
+          onClick={() => {
+            logout();
+            navigate('/login');
+          }}
           className="w-full flex items-center gap-2 px-4 py-2 rounded-xl text-xs text-white/40 hover:text-white/70 hover:bg-white/5 transition-all duration-200"
         >
           <LogOut size={14} />

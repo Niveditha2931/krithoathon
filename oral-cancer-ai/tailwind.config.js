@@ -4,6 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Clinical Trust Palette
+        clinical: {
+          'bg': '#F8FAFC',
+          'primary': '#0891B2',
+          'secondary': '#7C3AED',
+          'alert': '#E11D48',
+          'success': '#10B981',
+          'warning': '#F59E0B',
+          'text-dark': '#1E293B',
+          'text-light': '#64748B',
+          'border': '#E2E8F0',
+        },
+        // Dark mode variants for dashboard
         navy: {
           900: '#0A1022',
           800: '#111A33',
